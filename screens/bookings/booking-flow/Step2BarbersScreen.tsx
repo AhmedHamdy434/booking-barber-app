@@ -1,0 +1,64 @@
+import React from 'react';
+import { View, Text, FlatList, ActivityIndicator, StyleSheet } from 'react-native';
+import { useBarbers } from '../../../hooks/useBarbers';
+import { useBookingFlow } from '../../../features/bookings/BookingContext';
+import { COLORS } from '../../../constants/theme';
+import { BarberItem } from '../../../components/booking-flow/BarberItem';
+
+export const Step2BarbersScreen = ({ navigation }: any) => {
+  const { data: barbers, isLoading } = useBarbers();
+  const { setBarber, selectedBarber } = useBookingFlow();
+
+  const handleSelect = (barber: any) => {
+    setBarber(barber);
+    navigation.navigate('SelectSchedule');
+  };
+
+  if (isLoading) {
+    return (
+      <View style={styles.centered}>
+        <ActivityIndicator color={COLORS.primary} size="large" />
+      </View>
+    );
+  }
+
+  return (
+    <View style={styles.container}>
+      <FlatList
+        data={barbers}
+        renderItem={({ item }) => (
+          <BarberItem 
+            item={item} 
+            isSelected={selectedBarber?.id === item.id} 
+            onSelect={() => handleSelect(item)} 
+          />
+        )}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={styles.listContent}
+        ListHeaderComponent={
+          <Text style={styles.headerText}>Select your preferred stylist</Text>
+        }
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: COLORS.background,
+  },
+  listContent: {
+    padding: 24,
+  },
+  headerText: {
+    color: COLORS.textMuted,
+    marginBottom: 24,
+  },
+  centered: {
+    flex: 1,
+    backgroundColor: COLORS.background,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+});
