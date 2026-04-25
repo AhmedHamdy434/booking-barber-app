@@ -1,69 +1,42 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, Alert, StyleSheet } from 'react-native';
 import { useBookingFlow } from '../../../features/bookings/BookingContext';
-import { useBarberAvailability } from '../../../hooks/useBarbers';
 import { useCreateBooking } from '../../../hooks/useBookings';
-import { bookingsApi } from '../../../api/bookings';
 import { COLORS } from '../../../constants/theme';
-import { format, addDays, isSameDay, parse } from 'date-fns';
+import { format, addDays } from 'date-fns';
 import { DatePicker } from '../../../components/booking-flow/DatePicker';
-import { TimeSlots } from '../../../components/booking-flow/TimeSlots';
+import { TimeSelector } from '../../../components/booking-flow/TimeSelector';
 import { BookingFooter } from '../../../components/booking-flow/BookingFooter';
+import { useAvailableSlots } from '../../../hooks/useAvailableSlots';
+import { BookingConfirmModal } from '../../../components/booking-flow/BookingConfirmModal';
+import { StepProgressBar } from '../../../components/booking-flow/StepProgressBar';
 
 export const Step3ScheduleScreen = ({ navigation }: any) => {
-  const { selectedService, selectedBarber, setDateTime, selectedDate, selectedTime, resetBooking } = useBookingFlow();
-  const [currentDate, setCurrentDate] = useState(new Date());
-  const [availableSlots, setAvailableSlots] = useState<string[]>([]);
-  const [occupiedSlots, setOccupiedSlots] = useState<string[]>([]);
-  const [loadingSlots, setLoadingSlots] = useState(false);
+  const { 
+    selectedService, 
+    selectedBarber, 
+    setDateTime, 
+    selectedDate, 
+    selectedTime, 
+    resetBooking 
+  } = useBookingFlow();
 
-  const { data: availability } = useBarberAvailability(selectedBarber?.id || '');
+  const [currentDate, setCurrentDate] = useState(new Date());
+  const [showConfirm, setShowConfirm] = useState(false);
+
+  const { availableSlots, occupiedRanges, workingHours, isLoading: loadingSlots } = useAvailableSlots({
+    barberId: selectedBarber?.id || '',
+    date: format(currentDate, 'yyyy-MM-dd'),
+    serviceDuration: selectedService?.duration || 30,
+  });
+
   const { mutate: createBooking, isPending: isSubmitting } = useCreateBooking();
 
   const dates = Array.from({ length: 14 }, (_, i) => addDays(new Date(), i));
 
-  useEffect(() => {
-    if (selectedBarber && currentDate) {
-      fetchOccupiedSlots();
-    }
-  }, [selectedBarber, currentDate]);
-
-  const fetchOccupiedSlots = async () => {
-    setLoadingSlots(true);
-    try {
-      const dateStr = format(currentDate, 'yyyy-MM-dd');
-      const bookings = await bookingsApi.fetchBookingsByDateAndBarber(dateStr, selectedBarber!.id);
-      const occupied = bookings.map(b => b.time.slice(0, 5));
-      setOccupiedSlots(occupied);
-      generateAvailableSlots();
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoadingSlots(false);
-    }
-  };
-
-  const generateAvailableSlots = () => {
-    if (!availability) return;
-    const dayNum = currentDate.getDay();
-    const dayAvailability = availability.find(a => a.day_of_week === dayNum);
-    if (!dayAvailability) {
-      setAvailableSlots([]);
-      return;
-    }
-    const slots: string[] = [];
-    const start = parse(dayAvailability.start_time, 'HH:mm:ss', new Date());
-    const end = parse(dayAvailability.end_time, 'HH:mm:ss', new Date());
-    let current = start;
-    while (current < end) {
-      slots.push(format(current, 'HH:mm'));
-      current = new Date(current.getTime() + 30 * 60000);
-    }
-    setAvailableSlots(slots);
-  };
-
   const handleConfirm = () => {
     if (!selectedDate || !selectedTime) return;
+
     createBooking({
       service_id: selectedService!.id,
       barber_id: selectedBarber!.id,
@@ -71,12 +44,15 @@ export const Step3ScheduleScreen = ({ navigation }: any) => {
       time: selectedTime,
     }, {
       onSuccess: () => {
-        Alert.alert("Success", "Your booking has been confirmed!", [
-          { text: "OK", onPress: () => {
+        setShowConfirm(false);
+        Alert.alert(
+          "Booking Received", 
+          "Your booking is now pending. The barber will review and approve it shortly.",
+          [{ text: "OK", onPress: () => {
             resetBooking();
             navigation.getParent()?.navigate('MainTabs', { screen: 'Bookings' });
-          }}
-        ]);
+          }}]
+        );
       },
       onError: (err: any) => {
         Alert.alert("Booking Failed", err.message);
@@ -90,6 +66,8 @@ export const Step3ScheduleScreen = ({ navigation }: any) => {
 
   return (
     <View style={styles.container}>
+      <StepProgressBar currentStep={2} />
+      
       <ScrollView style={styles.flex1} contentContainerStyle={styles.scrollContent}>
         <Text style={styles.label}>Select Date</Text>
         <DatePicker 
@@ -98,13 +76,15 @@ export const Step3ScheduleScreen = ({ navigation }: any) => {
           onDateSelect={setCurrentDate} 
         />
 
-        <Text style={styles.label}>Available Slots</Text>
-        <TimeSlots 
-          slots={availableSlots}
-          occupiedSlots={occupiedSlots}
+        <Text style={styles.label}>Select Time</Text>
+        <TimeSelector 
           selectedTime={selectedDate === format(currentDate, 'yyyy-MM-dd') ? selectedTime : null}
           onTimeSelect={onTimeSelect}
+          availableSlots={availableSlots}
+          occupiedRanges={occupiedRanges}
+          workingHours={workingHours}
           isLoading={loadingSlots}
+          serviceDuration={selectedService?.duration || 30}
         />
 
         <View style={styles.spacer} />
@@ -113,9 +93,20 @@ export const Step3ScheduleScreen = ({ navigation }: any) => {
       <BookingFooter 
         price={selectedService?.price}
         duration={selectedService?.duration}
-        onConfirm={handleConfirm}
+        onConfirm={() => setShowConfirm(true)}
         disabled={!selectedDate || !selectedTime}
-        isLoading={isSubmitting}
+        isLoading={false}
+      />
+
+      <BookingConfirmModal
+        visible={showConfirm}
+        onClose={() => setShowConfirm(false)}
+        onConfirm={handleConfirm}
+        service={selectedService}
+        barber={selectedBarber}
+        date={selectedDate || ''}
+        time={selectedTime || ''}
+        loading={isSubmitting}
       />
     </View>
   );
@@ -133,6 +124,12 @@ const styles = StyleSheet.create({
   label: {
     color: COLORS.text,
     fontWeight: 'bold',
+    fontSize: 16,
+    marginBottom: 8,
+  },
+  subLabel: {
+    color: COLORS.textMuted,
+    fontSize: 12,
     marginBottom: 16,
   },
   spacer: {

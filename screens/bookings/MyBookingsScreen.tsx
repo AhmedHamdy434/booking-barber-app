@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { View, Text, FlatList, RefreshControl, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, Text, FlatList, RefreshControl, ActivityIndicator, TouchableOpacity, StyleSheet } from 'react-native';
 import { useBookings, useCancelBooking } from '../../hooks/useBookings';
+import { Plus } from 'lucide-react-native';
 import { COLORS } from '../../constants/theme';
 import { BookingCard } from '../../components/bookings/BookingCard';
 import { BookingTabs } from '../../components/bookings/BookingTabs';
 import { EmptyBookings } from '../../components/bookings/EmptyBookings';
 
-export const MyBookingsScreen = () => {
+export const MyBookingsScreen = ({ navigation }: any) => {
   const [activeTab, setActiveTab] = useState<'upcoming' | 'past'>('upcoming');
   const { upcomingBookings, pastBookings, isLoading, refetch } = useBookings();
   const { mutate: cancelBooking, isPending: isCancelling } = useCancelBooking();
@@ -28,6 +29,12 @@ export const MyBookingsScreen = () => {
     <View style={styles.container}>
       <View style={styles.screenHeader}>
         <Text style={styles.screenTitle}>My Bookings</Text>
+        <TouchableOpacity 
+          style={styles.addButton}
+          onPress={() => navigation.navigate('BookingFlow')}
+        >
+          <Plus color={COLORS.primary} size={24} />
+        </TouchableOpacity>
       </View>
 
       <BookingTabs activeTab={activeTab} onTabChange={setActiveTab} />
@@ -59,8 +66,16 @@ const styles = StyleSheet.create({
     paddingTop: 48,
   },
   screenHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     paddingHorizontal: 24,
     marginBottom: 24,
+  },
+  addButton: {
+    backgroundColor: 'rgba(14, 165, 233, 0.1)',
+    padding: 8,
+    borderRadius: 12,
   },
   screenTitle: {
     color: COLORS.text,

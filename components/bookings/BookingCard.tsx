@@ -15,6 +15,7 @@ interface BookingCardProps {
 
 export const BookingCard = ({ item, isUpcoming, onCancel, isCancelling }: BookingCardProps) => {
   const statusStyle = item.status === 'confirmed' ? styles.statusConfirmed : 
+                     item.status === 'pending' ? styles.statusPending :
                      item.status === 'cancelled' ? styles.statusCancelled : 
                      item.status === 'completed' ? styles.statusCompleted : styles.statusMuted;
 
@@ -109,6 +110,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
   },
   statusConfirmed: { color: COLORS.success },
+  statusPending: { color: '#eab308' },
   statusCancelled: { color: COLORS.error },
   statusCompleted: { color: COLORS.primary },
   statusMuted: { color: COLORS.textMuted },

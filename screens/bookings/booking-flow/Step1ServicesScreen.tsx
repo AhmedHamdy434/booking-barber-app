@@ -4,6 +4,7 @@ import { useServices } from '../../../hooks/useServices';
 import { useBookingFlow } from '../../../features/bookings/BookingContext';
 import { COLORS } from '../../../constants/theme';
 import { ServiceItem } from '../../../components/booking-flow/ServiceItem';
+import { StepProgressBar } from '../../../components/booking-flow/StepProgressBar';
 
 export const Step1ServicesScreen = ({ navigation }: any) => {
   const { data: services, isLoading } = useServices();
@@ -24,6 +25,7 @@ export const Step1ServicesScreen = ({ navigation }: any) => {
 
   return (
     <View style={styles.container}>
+      <StepProgressBar currentStep={0} />
       <FlatList
         data={services}
         renderItem={({ item }) => (

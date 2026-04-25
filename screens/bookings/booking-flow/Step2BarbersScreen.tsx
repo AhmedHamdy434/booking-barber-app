@@ -4,6 +4,7 @@ import { useBarbers } from '../../../hooks/useBarbers';
 import { useBookingFlow } from '../../../features/bookings/BookingContext';
 import { COLORS } from '../../../constants/theme';
 import { BarberItem } from '../../../components/booking-flow/BarberItem';
+import { StepProgressBar } from '../../../components/booking-flow/StepProgressBar';
 
 export const Step2BarbersScreen = ({ navigation }: any) => {
   const { data: barbers, isLoading } = useBarbers();
@@ -24,6 +25,7 @@ export const Step2BarbersScreen = ({ navigation }: any) => {
 
   return (
     <View style={styles.container}>
+      <StepProgressBar currentStep={1} />
       <FlatList
         data={barbers}
         renderItem={({ item }) => (

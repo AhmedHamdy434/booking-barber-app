@@ -13,7 +13,7 @@ export const HomeScreen = ({ navigation }: any) => {
   const { upcomingBookings } = useBookings();
 
   const handleBookingNavigation = () => {
-    navigation.navigate('Bookings');
+    navigation.navigate('BookingFlow');
   };
 
   return (
