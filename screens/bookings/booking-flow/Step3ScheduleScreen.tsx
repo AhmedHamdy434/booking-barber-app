@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, ScrollView, Alert, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { useBookingFlow } from '../../../features/bookings/BookingContext';
 import { useCreateBooking } from '../../../hooks/useBookings';
 import { COLORS } from '../../../constants/theme';
@@ -12,6 +13,9 @@ import { BookingConfirmModal } from '../../../components/booking-flow/BookingCon
 import { StepProgressBar } from '../../../components/booking-flow/StepProgressBar';
 
 export const Step3ScheduleScreen = ({ navigation }: any) => {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+
   const { 
     selectedService, 
     selectedBarber, 
@@ -46,16 +50,16 @@ export const Step3ScheduleScreen = ({ navigation }: any) => {
       onSuccess: () => {
         setShowConfirm(false);
         Alert.alert(
-          "Booking Received", 
-          "Your booking is now pending. The barber will review and approve it shortly.",
-          [{ text: "OK", onPress: () => {
+          t('booking_flow.alerts.received_title'), 
+          t('booking_flow.alerts.received_desc'),
+          [{ text: t('booking_flow.alerts.ok'), onPress: () => {
             resetBooking();
             navigation.getParent()?.navigate('MainTabs', { screen: 'Bookings' });
           }}]
         );
       },
       onError: (err: any) => {
-        Alert.alert("Booking Failed", err.message);
+        Alert.alert(t('booking_flow.alerts.failed_title'), err.message);
       }
     });
   };
@@ -69,14 +73,18 @@ export const Step3ScheduleScreen = ({ navigation }: any) => {
       <StepProgressBar currentStep={2} />
       
       <ScrollView style={styles.flex1} contentContainerStyle={styles.scrollContent}>
-        <Text style={styles.label}>Select Date</Text>
+        <Text style={[styles.label, { textAlign: isRTL ? 'right' : 'left' }]}>
+          {t('booking_flow.steps.select_date')}
+        </Text>
         <DatePicker 
           dates={dates} 
           selectedDate={currentDate} 
           onDateSelect={setCurrentDate} 
         />
 
-        <Text style={styles.label}>Select Time</Text>
+        <Text style={[styles.label, { textAlign: isRTL ? 'right' : 'left' }, { marginTop: 24 }]}>
+          {t('booking_flow.steps.select_time')}
+        </Text>
         <TimeSelector 
           selectedTime={selectedDate === format(currentDate, 'yyyy-MM-dd') ? selectedTime : null}
           onTimeSelect={onTimeSelect}

@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../hooks/useAuth';
 import { Button } from '../../components/ui/Button';
 import { LogOut } from 'lucide-react-native';
@@ -9,6 +10,7 @@ import { ProfileStats } from '../../components/profile/ProfileStats';
 import { ProfileMenu } from '../../components/profile/ProfileMenu';
 
 export const ProfileScreen = () => {
+  const { t } = useTranslation();
   const { profile, user, signOut } = useAuth();
 
   return (
@@ -26,12 +28,12 @@ export const ProfileScreen = () => {
 
         <View style={styles.actionsContainer}>
           <Button 
-            title="Log Out" 
+            title={t('profile.logout')} 
             variant="secondary" 
             onPress={signOut}
             icon={<LogOut size={20} color="#737373" />}
           />
-          <Text style={styles.versionText}>Version 1.0.0 (Production)</Text>
+          <Text style={styles.versionText}>{t('profile.version')}</Text>
         </View>
       </ScrollView>
     </View>

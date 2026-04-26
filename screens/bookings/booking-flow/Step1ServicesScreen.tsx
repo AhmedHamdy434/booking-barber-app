@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, FlatList, ActivityIndicator, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { useServices } from '../../../hooks/useServices';
 import { useBookingFlow } from '../../../features/bookings/BookingContext';
 import { COLORS } from '../../../constants/theme';
@@ -7,6 +8,9 @@ import { ServiceItem } from '../../../components/booking-flow/ServiceItem';
 import { StepProgressBar } from '../../../components/booking-flow/StepProgressBar';
 
 export const Step1ServicesScreen = ({ navigation }: any) => {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+  
   const { data: services, isLoading } = useServices();
   const { setService, selectedService } = useBookingFlow();
 
@@ -38,7 +42,9 @@ export const Step1ServicesScreen = ({ navigation }: any) => {
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.listContent}
         ListHeaderComponent={
-          <Text style={styles.headerText}>Choose a service to start your transformation</Text>
+          <Text style={[styles.headerText, { textAlign: isRTL ? 'right' : 'left' }]}>
+            {t('booking_flow.steps.services_header')}
+          </Text>
         }
       />
     </View>

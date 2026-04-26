@@ -1,5 +1,6 @@
 import React from 'react';
 import { TouchableOpacity, Text, ActivityIndicator, View, StyleSheet, StyleProp, ViewStyle, TextStyle } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { COLORS, BORDER_RADIUS } from '../../constants/theme';
 
 interface ButtonProps {
@@ -23,6 +24,9 @@ export const Button = ({
   style,
   icon,
 }: ButtonProps) => {
+  const { i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+
   const getVariantStyles = (): ViewStyle => {
     switch (variant) {
       case 'primary': return styles.btnPrimary;
@@ -57,6 +61,7 @@ export const Button = ({
       activeOpacity={0.7}
       style={[
         styles.button,
+        { flexDirection: isRTL ? 'row-reverse' : 'row' },
         getVariantStyles(),
         getSizeStyles(),
         disabled && styles.disabled,
@@ -67,7 +72,13 @@ export const Button = ({
         <ActivityIndicator color={variant === 'outline' || variant === 'ghost' ? COLORS.primary : '#fff'} />
       ) : (
         <>
-          {icon && <View style={styles.iconContainer}>{icon}</View>}
+          {icon && (
+            <View style={[
+              isRTL ? { marginLeft: 8 } : { marginRight: 8 }
+            ]}>
+              {icon}
+            </View>
+          )}
           <Text style={[
             styles.text,
             getTextStyles(),
@@ -84,7 +95,6 @@ export const Button = ({
 const styles = StyleSheet.create({
   button: {
     borderRadius: BORDER_RADIUS.md,
-    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -135,9 +145,6 @@ const styles = StyleSheet.create({
   },
   textBase: {
     fontSize: 16,
-  },
-  iconContainer: {
-    marginRight: 8,
   },
 });
 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
 import { Mail, Lock } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../hooks/useAuth';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
@@ -8,6 +9,9 @@ import { COLORS, BORDER_RADIUS } from '../../constants/theme';
 import { AuthHeader } from '../../components/auth/AuthHeader';
 
 export const LoginScreen = ({ navigation }: any) => {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -16,7 +20,7 @@ export const LoginScreen = ({ navigation }: any) => {
 
   const handleLogin = async () => {
     if (!email || !password) {
-      setError('Please fill in all fields');
+      setError(t('auth.errors.fill_fields'));
       return;
     }
     setError('');
@@ -24,7 +28,7 @@ export const LoginScreen = ({ navigation }: any) => {
     try {
       await signIn(email, password);
     } catch (err: any) {
-      setError(err.message || 'Failed to login');
+      setError(err.message || t('auth.errors.login_failed'));
     } finally {
       setLoading(false);
     }
@@ -37,22 +41,22 @@ export const LoginScreen = ({ navigation }: any) => {
     >
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <AuthHeader 
-          title="Welcome Back" 
-          subtitle="Login to manage your bookings" 
+          title={t('auth.login.title')} 
+          subtitle={t('auth.login.subtitle')} 
         />
 
         <View>
           <Input
-            label="Email"
-            placeholder="your@email.com"
+            label={t('auth.fields.email')}
+            placeholder={t('auth.fields.email_placeholder')}
             value={email}
             onChangeText={setEmail}
             keyboardType="email-address"
             icon={<Mail color="#737373" size={20} />}
           />
           <Input
-            label="Password"
-            placeholder="••••••••"
+            label={t('auth.fields.password')}
+            placeholder={t('auth.fields.password_placeholder')}
             value={password}
             onChangeText={setPassword}
             secureTextEntry
@@ -61,21 +65,21 @@ export const LoginScreen = ({ navigation }: any) => {
 
           {error ? (
             <View style={styles.errorContainer}>
-              <Text style={styles.errorText}>{error}</Text>
+              <Text style={[styles.errorText, { textAlign: 'center' }]}>{error}</Text>
             </View>
           ) : null}
 
           <Button
-            title="Sign In"
+            title={t('auth.login.submit')}
             onPress={handleLogin}
             loading={loading}
             style={styles.loginButton}
           />
 
-          <View style={styles.footer}>
-            <Text style={styles.footerText}>Don't have an account? </Text>
+          <View style={[styles.footer, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+            <Text style={styles.footerText}>{t('auth.login.footer')} </Text>
             <TouchableOpacity onPress={() => navigation.navigate('SignUp')}>
-              <Text style={styles.signUpLink}>Sign Up</Text>
+              <Text style={styles.signUpLink}>{t('auth.login.link')}</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -102,14 +106,12 @@ const styles = StyleSheet.create({
   },
   errorText: {
     color: COLORS.error,
-    textAlign: 'center',
     fontSize: 14,
   },
   loginButton: {
     marginTop: 16,
   },
   footer: {
-    flexDirection: 'row',
     justifyContent: 'center',
     marginTop: 32,
   },

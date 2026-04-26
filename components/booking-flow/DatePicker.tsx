@@ -1,6 +1,8 @@
 import React from 'react';
 import { ScrollView, TouchableOpacity, Text, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { format, isSameDay } from 'date-fns';
+import { ar, enUS } from 'date-fns/locale';
 import { COLORS, BORDER_RADIUS } from '../../constants/theme';
 
 interface DatePickerProps {
@@ -10,6 +12,10 @@ interface DatePickerProps {
 }
 
 export const DatePicker = ({ dates, selectedDate, onDateSelect }: DatePickerProps) => {
+  const { i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+  const dateLocale = isRTL ? ar : enUS;
+
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.dateScroll}>
       {dates.map((date, i) => {
@@ -24,10 +30,10 @@ export const DatePicker = ({ dates, selectedDate, onDateSelect }: DatePickerProp
             ]}
           >
             <Text style={[styles.dateDay, isSelected ? styles.textWhite80 : styles.textMuted]}>
-              {format(date, 'EEE')}
+              {format(date, 'EEE', { locale: dateLocale })}
             </Text>
             <Text style={[styles.dateNum, isSelected ? styles.textWhite : styles.textDefault]}>
-              {format(date, 'd')}
+              {format(date, 'd', { locale: dateLocale })}
             </Text>
           </TouchableOpacity>
         );

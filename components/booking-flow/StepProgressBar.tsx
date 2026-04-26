@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { COLORS } from '../../constants/theme';
 
 interface StepProgressBarProps {
@@ -7,10 +8,17 @@ interface StepProgressBarProps {
 }
 
 export const StepProgressBar = ({ currentStep }: StepProgressBarProps) => {
-  const steps = ['Service', 'Barber', 'Time'];
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+  
+  const steps = [
+    t('booking_flow.steps.labels.service'),
+    t('booking_flow.steps.labels.barber'),
+    t('booking_flow.steps.labels.time')
+  ];
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
       {steps.map((step, index) => {
         const isActive = index <= currentStep;
         const isLast = index === steps.length - 1;
@@ -39,7 +47,8 @@ export const StepProgressBar = ({ currentStep }: StepProgressBarProps) => {
               <View 
                 style={[
                   styles.line, 
-                  index < currentStep ? styles.lineActive : styles.lineInactive
+                  index < currentStep ? styles.lineActive : styles.lineInactive,
+                  { marginTop: -20 } // Keep consistent with original
                 ]} 
               />
             )}
@@ -52,7 +61,6 @@ export const StepProgressBar = ({ currentStep }: StepProgressBarProps) => {
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 16,
@@ -89,7 +97,6 @@ const styles = StyleSheet.create({
     height: 2,
     width: 60,
     marginHorizontal: -10,
-    marginTop: -20, // To align with circles
   },
   lineActive: {
     backgroundColor: COLORS.primary,

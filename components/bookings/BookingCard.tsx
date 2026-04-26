@@ -1,10 +1,12 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Calendar, Clock, Scissors } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { COLORS, BORDER_RADIUS } from '../../constants/theme';
 import { format, parseISO } from 'date-fns';
+import { ar, enUS } from 'date-fns/locale';
 
 interface BookingCardProps {
   item: any;
@@ -14,6 +16,10 @@ interface BookingCardProps {
 }
 
 export const BookingCard = ({ item, isUpcoming, onCancel, isCancelling }: BookingCardProps) => {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+  const dateLocale = isRTL ? ar : enUS;
+
   const statusStyle = item.status === 'confirmed' ? styles.statusConfirmed : 
                      item.status === 'pending' ? styles.statusPending :
                      item.status === 'cancelled' ? styles.statusCancelled : 
@@ -21,50 +27,59 @@ export const BookingCard = ({ item, isUpcoming, onCancel, isCancelling }: Bookin
 
   return (
     <Card style={styles.card} glass={isUpcoming}>
-      <View style={styles.cardHeader}>
-        <View style={styles.headerLeft}>
+      <View style={[styles.cardHeader, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+        <View style={[styles.headerLeft, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
           <View style={styles.iconWrapper}>
             <Scissors color={COLORS.primary} size={18} />
           </View>
-          <View style={styles.headerText}>
-            <Text style={styles.serviceName}>{item.services?.name}</Text>
-            <Text style={[styles.statusText, statusStyle]}>{item.status}</Text>
+          <View style={[styles.headerText, isRTL ? { marginRight: 12, marginLeft: 0 } : { marginLeft: 12 }]}>
+            <Text style={[styles.serviceName, { textAlign: isRTL ? 'right' : 'left' }]}>
+              {item.services?.name}
+            </Text>
+            <Text style={[styles.statusText, statusStyle, { textAlign: isRTL ? 'right' : 'left' }]}>
+              {t(`bookings.card.status.${item.status}`)}
+            </Text>
           </View>
         </View>
         <Text style={styles.price}>${item.services?.price}</Text>
       </View>
 
-      <View style={styles.infoContainer}>
-        <View style={[styles.infoItem, styles.mr24]}>
+      <View style={[styles.infoContainer, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+        <View style={[styles.infoItem, isRTL ? { marginLeft: 24, marginRight: 0 } : { marginRight: 24 }, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
           <Calendar size={14} color="#737373" />
-          <Text style={styles.infoText}>
-            {format(parseISO(item.date), 'EEE, MMM d')}
+          <Text style={[styles.infoText, isRTL ? { marginRight: 8, marginLeft: 0 } : { marginLeft: 8 }]}>
+            {format(parseISO(item.date), 'EEE, MMM d', { locale: dateLocale })}
           </Text>
         </View>
-        <View style={styles.infoItem}>
+        <View style={[styles.infoItem, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
           <Clock size={14} color="#737373" />
-          <Text style={styles.infoText}>{item.time.slice(0, 5)}</Text>
+          <Text style={[styles.infoText, isRTL ? { marginRight: 8, marginLeft: 0 } : { marginLeft: 8 }]}>
+            {item.time.slice(0, 5)}
+          </Text>
         </View>
       </View>
 
-      <View style={styles.barberRow}>
+      <View style={[styles.barberRow, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
         <View style={styles.avatar}>
           <Text style={styles.avatarText}>{item.barbers?.name[0]}</Text>
         </View>
-        <Text style={styles.barberLabel}>Barber: <Text style={styles.barberValue}>{item.barbers?.name}</Text></Text>
+        <Text style={[styles.barberLabel, isRTL ? { marginRight: 8, marginLeft: 0 } : { marginLeft: 8 }]}>
+          {t('bookings.card.barber')}{' '}
+          <Text style={styles.barberValue}>{item.barbers?.name}</Text>
+        </Text>
       </View>
 
       {isUpcoming && item.status !== 'cancelled' && (
-        <View style={styles.buttonRow}>
+        <View style={[styles.buttonRow, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
           <Button 
-            title="Reschedule" 
+            title={t('bookings.card.reschedule')} 
             variant="outline" 
             size="sm" 
             style={styles.flex1}
             onPress={() => {}} 
           />
           <Button 
-            title="Cancel" 
+            title={t('bookings.card.cancel')} 
             variant="secondary" 
             size="sm" 
             style={styles.flex1}
@@ -82,13 +97,11 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   cardHeader: {
-    flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 16,
   },
   headerLeft: {
-    flexDirection: 'row',
     alignItems: 'center',
   },
   iconWrapper: {
@@ -97,7 +110,6 @@ const styles = StyleSheet.create({
     borderRadius: BORDER_RADIUS.md,
   },
   headerText: {
-    marginLeft: 12,
   },
   serviceName: {
     color: COLORS.text,
@@ -120,22 +132,17 @@ const styles = StyleSheet.create({
     fontSize: 18,
   },
   infoContainer: {
-    flexDirection: 'row',
     flexWrap: 'wrap',
   },
   infoItem: {
-    flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 8,
   },
-  mr24: { marginRight: 24 },
   infoText: {
     color: COLORS.textMuted,
-    marginLeft: 8,
     fontSize: 14,
   },
   barberRow: {
-    flexDirection: 'row',
     alignItems: 'center',
     marginTop: 8,
     marginBottom: 16,
@@ -155,14 +162,12 @@ const styles = StyleSheet.create({
   },
   barberLabel: {
     color: COLORS.textMuted,
-    marginLeft: 8,
     fontSize: 12,
   },
   barberValue: {
     color: COLORS.text,
   },
   buttonRow: {
-    flexDirection: 'row',
     gap: 12,
     paddingTop: 16,
     borderTopWidth: 1,

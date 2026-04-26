@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
 import { Mail, Lock, User } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../hooks/useAuth';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
@@ -8,6 +9,9 @@ import { COLORS, BORDER_RADIUS } from '../../constants/theme';
 import { AuthHeader } from '../../components/auth/AuthHeader';
 
 export const SignUpScreen = ({ navigation }: any) => {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -17,7 +21,7 @@ export const SignUpScreen = ({ navigation }: any) => {
 
   const handleSignUp = async () => {
     if (!fullName || !email || !password) {
-      setError('Please fill in all fields');
+      setError(t('auth.errors.fill_fields'));
       return;
     }
     setError('');
@@ -25,7 +29,7 @@ export const SignUpScreen = ({ navigation }: any) => {
     try {
       await signUp(email, password, fullName);
     } catch (err: any) {
-      setError(err.message || 'Failed to sign up');
+      setError(err.message || t('auth.errors.signup_failed'));
     } finally {
       setLoading(false);
     }
@@ -38,29 +42,29 @@ export const SignUpScreen = ({ navigation }: any) => {
     >
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <AuthHeader 
-          title="Create Account" 
-          subtitle="Join the premium grooming club" 
+          title={t('auth.signup.title')} 
+          subtitle={t('auth.signup.subtitle')} 
         />
 
         <View>
           <Input
-            label="Full Name"
-            placeholder="John Doe"
+            label={t('auth.fields.full_name')}
+            placeholder={t('auth.fields.full_name_placeholder')}
             value={fullName}
             onChangeText={setFullName}
             icon={<User color="#737373" size={20} />}
           />
           <Input
-            label="Email"
-            placeholder="your@email.com"
+            label={t('auth.fields.email')}
+            placeholder={t('auth.fields.email_placeholder')}
             value={email}
             onChangeText={setEmail}
             keyboardType="email-address"
             icon={<Mail color="#737373" size={20} />}
           />
           <Input
-            label="Password"
-            placeholder="••••••••"
+            label={t('auth.fields.password')}
+            placeholder={t('auth.fields.password_placeholder')}
             value={password}
             onChangeText={setPassword}
             secureTextEntry
@@ -69,21 +73,21 @@ export const SignUpScreen = ({ navigation }: any) => {
 
           {error ? (
             <View style={styles.errorContainer}>
-              <Text style={styles.errorText}>{error}</Text>
+              <Text style={[styles.errorText, { textAlign: 'center' }]}>{error}</Text>
             </View>
           ) : null}
 
           <Button
-            title="Create Account"
+            title={t('auth.signup.submit')}
             onPress={handleSignUp}
             loading={loading}
             style={styles.signUpButton}
           />
 
-          <View style={styles.footer}>
-            <Text style={styles.footerText}>Already have an account? </Text>
+          <View style={[styles.footer, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+            <Text style={styles.footerText}>{t('auth.signup.footer')} </Text>
             <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-              <Text style={styles.signInLink}>Sign In</Text>
+              <Text style={styles.signInLink}>{t('auth.signup.link')}</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -110,14 +114,12 @@ const styles = StyleSheet.create({
   },
   errorText: {
     color: COLORS.error,
-    textAlign: 'center',
     fontSize: 14,
   },
   signUpButton: {
     marginTop: 16,
   },
   footer: {
-    flexDirection: 'row',
     justifyContent: 'center',
     marginTop: 32,
   },

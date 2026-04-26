@@ -1,22 +1,26 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
 import { COLORS } from '../../constants/theme';
 
 export const ProfileStats = () => {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+
   return (
-    <View style={styles.statsContainer}>
-      <Card style={[styles.statCard, styles.mr8]}>
+    <View style={[styles.statsContainer, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+      <Card style={[styles.statCard, isRTL ? styles.ml8 : styles.mr8]}>
         <Text style={styles.statValue}>12</Text>
-        <Text style={styles.statLabel}>Visits</Text>
+        <Text style={styles.statLabel}>{t('profile.stats.visits')}</Text>
       </Card>
       <Card style={[styles.statCard, styles.mx8]}>
         <Text style={styles.statValue}>5</Text>
-        <Text style={styles.statLabel}>Reviews</Text>
+        <Text style={styles.statLabel}>{t('profile.stats.reviews')}</Text>
       </Card>
-      <Card style={[styles.statCard, styles.ml8]}>
-        <Text style={styles.statValue}>Elite</Text>
-        <Text style={styles.statLabel}>Tier</Text>
+      <Card style={[styles.statCard, isRTL ? styles.mr8 : styles.ml8]}>
+        <Text style={styles.statValue}>{t('profile.stats.elite')}</Text>
+        <Text style={styles.statLabel}>{t('profile.stats.tier')}</Text>
       </Card>
     </View>
   );
@@ -24,7 +28,6 @@ export const ProfileStats = () => {
 
 const styles = StyleSheet.create({
   statsContainer: {
-    flexDirection: 'row',
     paddingHorizontal: 24,
     marginBottom: 32,
     justifyContent: 'space-between',

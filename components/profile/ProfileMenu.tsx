@@ -1,40 +1,75 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { ChevronRight, User, Bell, CreditCard, Shield, Settings } from 'lucide-react-native';
+import { ChevronRight, User, Bell, CreditCard, Shield, Settings, ChevronLeft } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
 import { COLORS, BORDER_RADIUS } from '../../constants/theme';
 
 export const ProfileMenu = () => {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+
   const menuItems = [
-    { icon: <User size={20} color="#737373" />, label: 'Edit Profile', sub: 'Change your personal info' },
-    { icon: <Bell size={20} color="#737373" />, label: 'Notifications', sub: 'Manage your alerts' },
-    { icon: <CreditCard size={20} color="#737373" />, label: 'Payments', sub: 'Saved cards and methods' },
-    { icon: <Shield size={20} color="#737373" />, label: 'Privacy', sub: 'Data and security settings' },
-    { icon: <Settings size={20} color="#737373" />, label: 'App Settings', sub: 'Language, dark mode' },
+    { 
+      icon: <User size={20} color="#737373" />, 
+      label: t('profile.menu.edit_profile'), 
+      sub: t('profile.menu.edit_profile_sub') 
+    },
+    { 
+      icon: <Bell size={20} color="#737373" />, 
+      label: t('profile.menu.notifications'), 
+      sub: t('profile.menu.notifications_sub') 
+    },
+    { 
+      icon: <CreditCard size={20} color="#737373" />, 
+      label: t('profile.menu.payments'), 
+      sub: t('profile.menu.payments_sub') 
+    },
+    { 
+      icon: <Shield size={20} color="#737373" />, 
+      label: t('profile.menu.privacy'), 
+      sub: t('profile.menu.privacy_sub') 
+    },
+    { 
+      icon: <Settings size={20} color="#737373" />, 
+      label: t('profile.menu.app_settings'), 
+      sub: t('profile.menu.app_settings_sub') 
+    },
   ];
 
   return (
     <View style={styles.menuSection}>
-      <Text style={styles.sectionTitle}>Settings</Text>
+      <Text style={[styles.sectionTitle, { textAlign: isRTL ? 'right' : 'left' }]}>
+        {t('profile.menu.settings_section')}
+      </Text>
       <Card style={styles.menuCard}>
         {menuItems.map((item, index) => (
           <TouchableOpacity 
             key={index}
             style={[
               styles.menuItem,
+              { flexDirection: isRTL ? 'row-reverse' : 'row' },
               index !== menuItems.length - 1 && styles.borderBottom
             ]}
           >
-            <View style={styles.menuItemLeft}>
-              <View style={styles.menuIconContainer}>
+            <View style={[styles.menuItemLeft, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+              <View style={[styles.menuIconContainer, isRTL ? { marginLeft: 16, marginRight: 0 } : { marginRight: 16 }]}>
                 {item.icon}
               </View>
               <View>
-                <Text style={styles.menuItemLabel}>{item.label}</Text>
-                <Text style={styles.menuItemSub}>{item.sub}</Text>
+                <Text style={[styles.menuItemLabel, { textAlign: isRTL ? 'right' : 'left' }]}>
+                  {item.label}
+                </Text>
+                <Text style={[styles.menuItemSub, { textAlign: isRTL ? 'right' : 'left' }]}>
+                  {item.sub}
+                </Text>
               </View>
             </View>
-            <ChevronRight size={18} color="#404040" />
+            {isRTL ? (
+              <ChevronLeft size={18} color="#404040" />
+            ) : (
+              <ChevronRight size={18} color="#404040" />
+            )}
           </TouchableOpacity>
         ))}
       </Card>
@@ -53,14 +88,13 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     textTransform: 'uppercase',
     marginBottom: 16,
-    marginLeft: 4,
+    marginHorizontal: 4,
   },
   menuCard: {
     padding: 0,
     overflow: 'hidden',
   },
   menuItem: {
-    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
@@ -70,14 +104,12 @@ const styles = StyleSheet.create({
     borderBottomColor: COLORS.border,
   },
   menuItemLeft: {
-    flexDirection: 'row',
     alignItems: 'center',
   },
   menuIconContainer: {
     backgroundColor: COLORS.background,
     padding: 8,
     borderRadius: BORDER_RADIUS.md,
-    marginRight: 16,
   },
   menuItemLabel: {
     color: COLORS.text,

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, TextInput, Text, TextInputProps, StyleSheet, StyleProp, ViewStyle } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { COLORS, BORDER_RADIUS } from '../../constants/theme';
 
 interface InputProps extends TextInputProps {
@@ -10,28 +11,45 @@ interface InputProps extends TextInputProps {
 }
 
 export const Input = ({ label, error, containerStyle, icon, ...props }: InputProps) => {
+  const { i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
   const [isFocused, setIsFocused] = useState(false);
 
   return (
     <View style={[styles.wrapper, containerStyle]}>
-      {label && <Text style={styles.label}>{label}</Text>}
+      {label && (
+        <Text style={[styles.label, { textAlign: isRTL ? 'right' : 'left' }]}>
+          {label}
+        </Text>
+      )}
       <View 
         style={[
           styles.inputContainer,
+          { flexDirection: isRTL ? 'row-reverse' : 'row' },
           error ? styles.borderError : (isFocused ? styles.borderPrimary : styles.borderDefault)
         ]}
       >
-        {icon && <View style={styles.iconContainer}>{icon}</View>}
+        {icon && (
+          <View style={[
+            isRTL ? { marginLeft: 12 } : { marginRight: 12 }
+          ]}>
+            {icon}
+          </View>
+        )}
         <TextInput
           placeholderTextColor="#737373"
-          style={styles.input}
+          style={[styles.input, { textAlign: isRTL ? 'right' : 'left' }]}
           autoCapitalize="none"
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           {...props}
         />
       </View>
-      {error && <Text style={styles.errorText}>{error}</Text>}
+      {error && (
+        <Text style={[styles.errorText, { textAlign: isRTL ? 'right' : 'left' }]}>
+          {error}
+        </Text>
+      )}
     </View>
   );
 };
@@ -43,11 +61,10 @@ const styles = StyleSheet.create({
   label: {
     color: COLORS.textMuted,
     marginBottom: 8,
-    marginLeft: 4,
+    marginHorizontal: 4,
     fontSize: 14,
   },
   inputContainer: {
-    flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: COLORS.card,
     borderRadius: BORDER_RADIUS.md,
@@ -64,9 +81,6 @@ const styles = StyleSheet.create({
   borderError: {
     borderColor: COLORS.error,
   },
-  iconContainer: {
-    marginRight: 12,
-  },
   input: {
     flex: 1,
     color: COLORS.text,
@@ -76,7 +90,7 @@ const styles = StyleSheet.create({
     color: COLORS.error,
     fontSize: 12,
     marginTop: 4,
-    marginLeft: 4,
+    marginHorizontal: 4,
   },
 });
 

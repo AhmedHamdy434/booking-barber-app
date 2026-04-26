@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, ActivityIndicator, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
 import { COLORS, BORDER_RADIUS } from '../../constants/theme';
 
@@ -12,6 +13,9 @@ interface TimeSlotsProps {
 }
 
 export const TimeSlots = ({ slots, occupiedSlots, selectedTime, onTimeSelect, isLoading }: TimeSlotsProps) => {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+
   if (isLoading) {
     return <ActivityIndicator color={COLORS.primary} style={styles.loader} />;
   }
@@ -19,13 +23,13 @@ export const TimeSlots = ({ slots, occupiedSlots, selectedTime, onTimeSelect, is
   if (slots.length === 0) {
     return (
       <Card style={styles.emptyCard}>
-        <Text style={styles.emptyText}>Barber is not available on this day.</Text>
+        <Text style={styles.emptyText}>{t('booking_flow.time_selector.no_slots_day')}</Text>
       </Card>
     );
   }
 
   return (
-    <View style={styles.slotsGrid}>
+    <View style={[styles.slotsGrid, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
       {slots.map((slot, i) => {
         const isOccupied = occupiedSlots.includes(slot);
         const isSelected = selectedTime === slot;
@@ -55,7 +59,6 @@ const styles = StyleSheet.create({
     marginVertical: 32,
   },
   slotsGrid: {
-    flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
   },

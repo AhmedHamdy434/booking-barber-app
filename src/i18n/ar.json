@@ -1,0 +1,189 @@
+{
+  "common": {
+    "welcome": "أهلاً بك",
+    "home": "الرئيسية",
+    "settings": "الإعدادات",
+    "language": "اللغة",
+    "theme": "المظهر",
+    "bookings": "حجوزاتي",
+    "profile": "الملف الشخصي",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "تلقائي"
+  },
+  "home": {
+    "welcome_back": "مرحباً بك،",
+    "banner": {
+      "title": "جاهز لإطلالة جديدة؟",
+      "subtitle": "احجز جلستك القادمة مع أمهر الحلاقين لدينا.",
+      "book_now": "احجز الآن"
+    },
+    "upcoming": {
+      "title": "الجلسات القادمة",
+      "see_all": "عرض الكل",
+      "no_bookings": "لا توجد حجوزات قادمة بعد"
+    },
+    "services": {
+      "title": "خدماتنا",
+      "items": {
+        "haircut": "قص شعر",
+        "beard_trim": "تشذيب لحية",
+        "shave": "حلاقة",
+        "full_grooming": "عناية كاملة"
+      },
+      "premium_styling": "تصفيف متميز"
+    }
+  },
+  "bookings": {
+    "title": "حجوزاتي",
+    "tabs": {
+      "upcoming": "القادمة",
+      "history": "السابقة"
+    },
+    "card": {
+      "barber": "الحلاق:",
+      "reschedule": "إعادة جدولة",
+      "cancel": "إلغاء",
+      "status": {
+        "confirmed": "مؤكد",
+        "pending": "قيد الانتظار",
+        "cancelled": "ملغي",
+        "completed": "مكتمل"
+      }
+    },
+    "empty": {
+      "upcoming_title": "لا توجد حجوزات قادمة",
+      "past_title": "لا يوجد سجل حجوزات بعد",
+      "subtitle": "عندما تقوم بحجز جلسة، ستظهر هنا.",
+      "book_first": "احجز جلستك الأولى"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "مرحباً بك مجدداً",
+      "subtitle": "سجل الدخول لإدارة حجوزاتك",
+      "submit": "تسجيل الدخول",
+      "footer": "ليس لديك حساب؟",
+      "link": "إنشاء حساب"
+    },
+    "signup": {
+      "title": "إنشاء حساب",
+      "subtitle": "انضم إلى نادي العناية المتميز",
+      "submit": "إنشاء حساب",
+      "footer": "لديك حساب بالفعل؟",
+      "link": "تسجيل الدخول"
+    },
+    "fields": {
+      "full_name": "الاسم الكامل",
+      "full_name_placeholder": "أحمد محمد",
+      "email": "البريد الإلكتروني",
+      "email_placeholder": "example@email.com",
+      "password": "كلمة المرور",
+      "password_placeholder": "••••••••"
+    },
+    "errors": {
+      "fill_fields": "يرجى ملء جميع الحقول",
+      "login_failed": "فشل تسجيل الدخول",
+      "signup_failed": "فشل إنشاء الحساب"
+    }
+  },
+  "profile": {
+    "title": "الملف الشخصي",
+    "logout": "تسجيل الخروج",
+    "version": "الإصدار 1.0.0 (الإنتاج)",
+    "stats": {
+      "visits": "الزيارات",
+      "reviews": "التقييمات",
+      "tier": "المستوى",
+      "elite": "نخبة"
+    },
+    "menu": {
+      "settings_section": "الإعدادات",
+      "edit_profile": "تعديل الملف الشخصي",
+      "edit_profile_sub": "تغيير معلوماتك الشخصية",
+      "notifications": "التنبيهات",
+      "notifications_sub": "إدارة تنبيهاتك",
+      "payments": "المدفوعات",
+      "payments_sub": "البطاقات والوسائل المحفوظة",
+      "privacy": "الخصوصية",
+      "privacy_sub": "إعدادات البيانات والأمان",
+      "app_settings": "إعدادات التطبيق",
+      "app_settings_sub": "اللغة، الوضع الداكن"
+    }
+  },
+  "booking_flow": {
+    "steps": {
+      "services_header": "اختر خدمة لبدء التغيير",
+      "barbers_header": "اختر مصفف الشعر المفضل لديك",
+      "select_date": "اختر التاريخ",
+      "select_time": "اختر الوقت",
+      "progress": {
+        "step_1": "الخدمة",
+        "step_2": "الحلاق",
+        "step_3": "التاريخ والوقت",
+        "step_4": "التأكيد"
+      },
+      "labels": {
+        "service": "الخدمة",
+        "barber": "الحلاق",
+        "time": "الوقت"
+      },
+      "footer": {
+        "back": "رجوع",
+        "next": "التالي"
+      }
+    },
+    "items": {
+      "reviews": "تقييم",
+      "premium_service": "خدمة ممتازة",
+      "description": "المدة: {{duration}} دقيقة • {{price}}"
+    },
+    "summary": {
+      "title": "ملخص الحجز",
+      "service": "الخدمة",
+      "barber": "الحلاق",
+      "date": "التاريخ",
+      "time": "الوقت",
+      "status_note": "سيتم تعيين حجزك كقيد الانتظار حتى يتم اعتماده من قبل الحلاق.",
+      "confirm": "تأكيد الحجز",
+      "min": "دقيقة",
+      "total_price": "السعر الإجمالي",
+      "duration": "المدة"
+    },
+    "alerts": {
+      "received_title": "تم استلام الحجز",
+      "received_desc": "حجزك الآن قيد الانتظار. سيقوم الحلاق بمراجعته والموافقة عليه قريباً.",
+      "failed_title": "فشل الحجز",
+      "ok": "حسناً"
+    },
+    "time_selector": {
+      "working_hours": "ساعات العمل",
+      "from_to": "من {{start}} إلى {{end}}",
+      "no_availability": "لا توجد إتاحة لهذا اليوم.",
+      "no_slots_day": "الحلاق غير متاح في هذا اليوم.",
+      "booked_times": "المواعيد المحجوزة",
+      "no_bookings": "لا توجد حجوزات لهذا اليوم بعد.",
+      "available_suggestions": "مواعيد مقترحة",
+      "no_available_slots": "لم يتم العثور على مواعيد متاحة.",
+      "selected_time": "الوقت المختار",
+      "enter_manually": "إدخال يدوياً",
+      "placeholder": "اختر أو أدخل وقتاً...",
+      "manual": {
+        "title": "إدخال الوقت يدوياً",
+        "subtitle": "أدخل الوقت المفضل لديك (ساعة:دقيقة)",
+        "hour": "ساعة",
+        "minute": "دقيقة",
+        "note": "سيقوم النظام بالتحقق من التعارضات تلقائياً.",
+        "apply": "تطبيق الوقت"
+      },
+      "validation": {
+        "invalid_time": "وقت غير صالح",
+        "invalid_time_desc": "يرجى إدخال وقت صالح (00-23 : 00-59)",
+        "out_of_range": "خارج النطاق",
+        "out_of_range_desc": "الحلاق يعمل من {{start}} إلى {{end}}",
+        "conflict": "تعارض في الوقت",
+        "conflict_desc": "هذا الوقت يتعارض مع: {{start}} - {{end}} ({{service}})"
+      }
+    }
+  }
+}

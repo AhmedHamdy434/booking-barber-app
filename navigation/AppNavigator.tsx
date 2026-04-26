@@ -1,55 +1,80 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { Home, Calendar, User } from 'lucide-react-native';
+import { Home, Calendar, User, Settings } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { HomeScreen } from '../screens/home/HomeScreen';
 import { MyBookingsScreen } from '../screens/bookings/MyBookingsScreen';
 import { ProfileScreen } from '../screens/profile/ProfileScreen';
+import { SettingsScreen } from '../src/screens/SettingsScreen';
 import { BookingFlowNavigator } from '../screens/bookings/booking-flow/BookingFlowNavigator';
-import { COLORS } from '../constants/theme';
 import { Platform } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { useTheme } from '../src/components/common/ThemeProvider';
 
 const Tab = createBottomTabNavigator();
 const RootStack = createNativeStackNavigator();
 
-const TabNavigator = () => (
-  <Tab.Navigator
-    screenOptions={{
-      headerShown: false,
-      tabBarStyle: {
-        backgroundColor: '#0a0a0a',
-        borderTopColor: '#171717',
-        paddingBottom: Platform.OS === 'ios' ? 24 : 12,
-        paddingTop: 12,
-        height: Platform.OS === 'ios' ? 88 : 68,
-      },
-      tabBarActiveTintColor: COLORS.primary,
-      tabBarInactiveTintColor: '#737373',
-    }}
-  >
-    <Tab.Screen
-      name="Home"
-      component={HomeScreen}
-      options={{
-        tabBarIcon: ({ color, size }) => <Home color={color} size={size} />,
+const TabNavigator = () => {
+  const { currentTheme } = useTheme();
+  const { t } = useTranslation();
+
+  return (
+    <Tab.Navigator
+      screenOptions={{
+        headerShown: true,
+        headerStyle: {
+          backgroundColor: currentTheme.background,
+          borderBottomColor: currentTheme.border,
+        },
+        headerTitleStyle: {
+          color: currentTheme.text,
+        },
+        tabBarStyle: {
+          backgroundColor: currentTheme.surface,
+          borderTopColor: currentTheme.border,
+          paddingBottom: Platform.OS === 'ios' ? 24 : 12,
+          paddingTop: 12,
+          height: Platform.OS === 'ios' ? 88 : 68,
+        },
+        tabBarActiveTintColor: currentTheme.primary,
+        tabBarInactiveTintColor: currentTheme.muted,
       }}
-    />
-    <Tab.Screen
-      name="Bookings"
-      component={MyBookingsScreen}
-      options={{
-        tabBarIcon: ({ color, size }) => <Calendar color={color} size={size} />,
-      }}
-    />
-    <Tab.Screen
-      name="Profile"
-      component={ProfileScreen}
-      options={{
-        tabBarIcon: ({ color, size }) => <User color={color} size={size} />,
-      }}
-    />
-  </Tab.Navigator>
-);
+    >
+      <Tab.Screen
+        name="Home"
+        component={HomeScreen}
+        options={{
+          tabBarLabel: t('common.home'),
+          tabBarIcon: ({ color, size }) => <Home color={color} size={size} />,
+        }}
+      />
+      <Tab.Screen
+        name="Bookings"
+        component={MyBookingsScreen}
+        options={{
+          tabBarLabel: t('common.bookings'),
+          tabBarIcon: ({ color, size }) => <Calendar color={color} size={size} />,
+        }}
+      />
+      <Tab.Screen
+        name="Profile"
+        component={ProfileScreen}
+        options={{
+          tabBarLabel: t('common.profile'),
+          tabBarIcon: ({ color, size }) => <User color={color} size={size} />,
+        }}
+      />
+      <Tab.Screen
+        name="Settings"
+        component={SettingsScreen}
+        options={{
+          tabBarLabel: t('common.settings'),
+          tabBarIcon: ({ color, size }) => <Settings color={color} size={size} />,
+        }}
+      />
+    </Tab.Navigator>
+  );
+};
 
 export const AppNavigator = () => {
   return (

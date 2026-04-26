@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { AlertCircle, Calendar } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { COLORS } from '../../constants/theme';
 import { Button } from '../ui/Button';
 import { useNavigation } from '@react-navigation/native';
@@ -10,21 +11,24 @@ interface EmptyBookingsProps {
 }
 
 export const EmptyBookings = ({ activeTab }: EmptyBookingsProps) => {
+  const { t } = useTranslation();
   const navigation = useNavigation<any>();
 
   return (
     <View style={styles.emptyContainer}>
       <AlertCircle size={48} color="#262626" style={styles.mb16} />
       <Text style={styles.emptyTitle}>
-        {activeTab === 'upcoming' ? "No upcoming bookings found" : "No booking history yet"}
+        {activeTab === 'upcoming' 
+          ? t('bookings.empty.upcoming_title') 
+          : t('bookings.empty.past_title')}
       </Text>
       {activeTab === 'upcoming' && (
         <>
           <Text style={styles.emptySubtitle}>
-            When you book a session, it will appear here.
+            {t('bookings.empty.subtitle')}
           </Text>
           <Button 
-            title="Book Your First Session" 
+            title={t('bookings.empty.book_first')} 
             variant="outline" 
             size="sm"
             style={styles.mt24}

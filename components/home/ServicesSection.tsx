@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Scissors } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { COLORS, BORDER_RADIUS } from '../../constants/theme';
 
 interface ServicesSectionProps {
@@ -8,23 +9,37 @@ interface ServicesSectionProps {
 }
 
 export const ServicesSection = ({ onServicePress }: ServicesSectionProps) => {
-  const services = ['Haircut', 'Beard Trim', 'Shave', 'Full Grooming'];
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+
+  const services = [
+    { name: t('home.services.items.haircut'), key: 'haircut' },
+    { name: t('home.services.items.beard_trim'), key: 'beard_trim' },
+    { name: t('home.services.items.shave'), key: 'shave' },
+    { name: t('home.services.items.full_grooming'), key: 'full_grooming' }
+  ];
 
   return (
     <View style={styles.servicesSection}>
-      <Text style={styles.sectionTitle}>Our Services</Text>
-      <View style={styles.servicesGrid}>
+      <Text style={[styles.sectionTitle, { textAlign: isRTL ? 'right' : 'left' }]}>
+        {t('home.services.title')}
+      </Text>
+      <View style={[styles.servicesGrid, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
         {services.map((service, i) => (
           <TouchableOpacity 
             key={i} 
             style={styles.serviceItem}
             onPress={onServicePress}
           >
-            <View style={styles.serviceIconContainer}>
+            <View style={[styles.serviceIconContainer, { alignSelf: isRTL ? 'flex-end' : 'flex-start' }]}>
               <Scissors color={COLORS.primary} size={20} />
             </View>
-            <Text style={styles.serviceItemTitle}>{service}</Text>
-            <Text style={styles.serviceItemSubtitle}>Premium styling</Text>
+            <Text style={[styles.serviceItemTitle, { textAlign: isRTL ? 'right' : 'left' }]}>
+              {service.name}
+            </Text>
+            <Text style={[styles.serviceItemSubtitle, { textAlign: isRTL ? 'right' : 'left' }]}>
+              {t('home.services.premium_styling')}
+            </Text>
           </TouchableOpacity>
         ))}
       </View>
@@ -43,7 +58,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   servicesGrid: {
-    flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     marginTop: 16,

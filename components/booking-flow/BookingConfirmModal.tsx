@@ -1,9 +1,11 @@
 import React from 'react';
 import { View, Text, Modal, StyleSheet, TouchableOpacity } from 'react-native';
 import { Calendar, Clock, User, Scissors, X, Check } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { COLORS, BORDER_RADIUS } from '../../constants/theme';
 import { Button } from '../ui/Button';
 import { format, parseISO } from 'date-fns';
+import { ar, enUS } from 'date-fns/locale';
 
 interface BookingConfirmModalProps {
   visible: boolean;
@@ -26,6 +28,10 @@ export const BookingConfirmModal = ({
   time,
   loading,
 }: BookingConfirmModalProps) => {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+  const dateLocale = isRTL ? ar : enUS;
+
   if (!service || !barber || !date || !time) return null;
 
   return (
@@ -37,54 +43,64 @@ export const BookingConfirmModal = ({
     >
       <View style={styles.overlay}>
         <View style={styles.content}>
-          <View style={styles.header}>
-            <Text style={styles.headerTitle}>Booking Summary</Text>
+          <View style={[styles.header, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+            <Text style={styles.headerTitle}>{t('booking_flow.summary.title')}</Text>
             <TouchableOpacity onPress={onClose} disabled={loading}>
               <X color={COLORS.textMuted} size={24} />
             </TouchableOpacity>
           </View>
 
           <View style={styles.summaryBox}>
-            <View style={styles.item}>
-              <View style={styles.iconWrapper}>
+            <View style={[styles.item, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+              <View style={[styles.iconWrapper, isRTL ? { marginLeft: 16, marginRight: 0 } : { marginRight: 16 }]}>
                 <Scissors color={COLORS.primary} size={20} />
               </View>
               <View>
-                <Text style={styles.itemLabel}>Service</Text>
-                <Text style={styles.itemValue}>{service.name}</Text>
-                <Text style={styles.itemSub}>{service.duration} min • ${service.price}</Text>
-              </View>
-            </View>
-
-            <View style={styles.item}>
-              <View style={styles.iconWrapper}>
-                <User color={COLORS.primary} size={20} />
-              </View>
-              <View>
-                <Text style={styles.itemLabel}>Barber</Text>
-                <Text style={styles.itemValue}>{barber.name}</Text>
-              </View>
-            </View>
-
-            <View style={styles.item}>
-              <View style={styles.iconWrapper}>
-                <Calendar color={COLORS.primary} size={20} />
-              </View>
-              <View>
-                <Text style={styles.itemLabel}>Date</Text>
-                <Text style={styles.itemValue}>
-                  {format(parseISO(date), 'EEEE, MMM d, yyyy')}
+                <Text style={[styles.itemLabel, { textAlign: isRTL ? 'right' : 'left' }]}>
+                  {t('booking_flow.summary.service')}
+                </Text>
+                <Text style={[styles.itemValue, { textAlign: isRTL ? 'right' : 'left' }]}>{service.name}</Text>
+                <Text style={[styles.itemSub, { textAlign: isRTL ? 'right' : 'left' }]}>
+                  {service.duration} {t('booking_flow.summary.min')} • ${service.price}
                 </Text>
               </View>
             </View>
 
-            <View style={styles.item}>
-              <View style={styles.iconWrapper}>
+            <View style={[styles.item, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+              <View style={[styles.iconWrapper, isRTL ? { marginLeft: 16, marginRight: 0 } : { marginRight: 16 }]}>
+                <User color={COLORS.primary} size={20} />
+              </View>
+              <View>
+                <Text style={[styles.itemLabel, { textAlign: isRTL ? 'right' : 'left' }]}>
+                  {t('booking_flow.summary.barber')}
+                </Text>
+                <Text style={[styles.itemValue, { textAlign: isRTL ? 'right' : 'left' }]}>{barber.name}</Text>
+              </View>
+            </View>
+
+            <View style={[styles.item, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+              <View style={[styles.iconWrapper, isRTL ? { marginLeft: 16, marginRight: 0 } : { marginRight: 16 }]}>
+                <Calendar color={COLORS.primary} size={20} />
+              </View>
+              <View>
+                <Text style={[styles.itemLabel, { textAlign: isRTL ? 'right' : 'left' }]}>
+                  {t('booking_flow.summary.date')}
+                </Text>
+                <Text style={[styles.itemValue, { textAlign: isRTL ? 'right' : 'left' }]}>
+                  {format(parseISO(date), 'EEEE, MMM d, yyyy', { locale: dateLocale })}
+                </Text>
+              </View>
+            </View>
+
+            <View style={[styles.item, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+              <View style={[styles.iconWrapper, isRTL ? { marginLeft: 16, marginRight: 0 } : { marginRight: 16 }]}>
                 <Clock color={COLORS.primary} size={20} />
               </View>
               <View>
-                <Text style={styles.itemLabel}>Time</Text>
-                <Text style={styles.itemValue}>{time}</Text>
+                <Text style={[styles.itemLabel, { textAlign: isRTL ? 'right' : 'left' }]}>
+                  {t('booking_flow.summary.time')}
+                </Text>
+                <Text style={[styles.itemValue, { textAlign: isRTL ? 'right' : 'left' }]}>{time}</Text>
               </View>
             </View>
           </View>
@@ -92,11 +108,11 @@ export const BookingConfirmModal = ({
           <View style={styles.footer}>
             <View style={styles.statusNote}>
               <Text style={styles.statusNoteText}>
-                Your booking will be set to <Text style={styles.bold}>Pending</Text> until approved by the barber.
+                {t('booking_flow.summary.status_note')}
               </Text>
             </View>
             <Button
-              title="Confirm Booking"
+              title={t('booking_flow.summary.confirm')}
               onPress={onConfirm}
               loading={loading}
               icon={<Check color="#fff" size={20} />}
@@ -123,7 +139,6 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
   },
   header: {
-    flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     padding: 20,
@@ -140,7 +155,6 @@ const styles = StyleSheet.create({
     gap: 20,
   },
   item: {
-    flexDirection: 'row',
     alignItems: 'center',
   },
   iconWrapper: {
@@ -150,7 +164,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(14, 165, 233, 0.1)',
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 16,
   },
   itemLabel: {
     color: COLORS.textMuted,
@@ -187,8 +200,5 @@ const styles = StyleSheet.create({
     fontSize: 13,
     textAlign: 'center',
     lineHeight: 18,
-  },
-  bold: {
-    fontWeight: 'bold',
   },
 });

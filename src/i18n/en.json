@@ -1,0 +1,189 @@
+{
+  "common": {
+    "welcome": "Welcome",
+    "home": "Home",
+    "settings": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "bookings": "Bookings",
+    "profile": "Profile",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "home": {
+    "welcome_back": "Welcome back,",
+    "banner": {
+      "title": "Ready for a fresh look?",
+      "subtitle": "Book your next session with our master barbers.",
+      "book_now": "Book Now"
+    },
+    "upcoming": {
+      "title": "Upcoming Sessions",
+      "see_all": "See All",
+      "no_bookings": "No upcoming bookings yet"
+    },
+    "services": {
+      "title": "Our Services",
+      "items": {
+        "haircut": "Haircut",
+        "beard_trim": "Beard Trim",
+        "shave": "Shave",
+        "full_grooming": "Full Grooming"
+      },
+      "premium_styling": "Premium styling"
+    }
+  },
+  "bookings": {
+    "title": "My Bookings",
+    "tabs": {
+      "upcoming": "Upcoming",
+      "history": "History"
+    },
+    "card": {
+      "barber": "Barber:",
+      "reschedule": "Reschedule",
+      "cancel": "Cancel",
+      "status": {
+        "confirmed": "Confirmed",
+        "pending": "Pending",
+        "cancelled": "Cancelled",
+        "completed": "Completed"
+      }
+    },
+    "empty": {
+      "upcoming_title": "No upcoming bookings found",
+      "past_title": "No booking history yet",
+      "subtitle": "When you book a session, it will appear here.",
+      "book_first": "Book Your First Session"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome Back",
+      "subtitle": "Login to manage your bookings",
+      "submit": "Sign In",
+      "footer": "Don't have an account?",
+      "link": "Sign Up"
+    },
+    "signup": {
+      "title": "Create Account",
+      "subtitle": "Join the premium grooming club",
+      "submit": "Create Account",
+      "footer": "Already have an account?",
+      "link": "Sign In"
+    },
+    "fields": {
+      "full_name": "Full Name",
+      "full_name_placeholder": "John Doe",
+      "email": "Email",
+      "email_placeholder": "your@email.com",
+      "password": "Password",
+      "password_placeholder": "••••••••"
+    },
+    "errors": {
+      "fill_fields": "Please fill in all fields",
+      "login_failed": "Failed to login",
+      "signup_failed": "Failed to sign up"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "logout": "Log Out",
+    "version": "Version 1.0.0 (Production)",
+    "stats": {
+      "visits": "Visits",
+      "reviews": "Reviews",
+      "tier": "Tier",
+      "elite": "Elite"
+    },
+    "menu": {
+      "settings_section": "Settings",
+      "edit_profile": "Edit Profile",
+      "edit_profile_sub": "Change your personal info",
+      "notifications": "Notifications",
+      "notifications_sub": "Manage your alerts",
+      "payments": "Payments",
+      "payments_sub": "Saved cards and methods",
+      "privacy": "Privacy",
+      "privacy_sub": "Data and security settings",
+      "app_settings": "App Settings",
+      "app_settings_sub": "Language, dark mode"
+    }
+  },
+  "booking_flow": {
+    "steps": {
+      "services_header": "Choose a service to start your transformation",
+      "barbers_header": "Select your preferred stylist",
+      "select_date": "Select Date",
+      "select_time": "Select Time",
+      "progress": {
+        "step_1": "Service",
+        "step_2": "Barber",
+        "step_3": "DateTime",
+        "step_4": "Confirm"
+      },
+      "labels": {
+        "service": "Service",
+        "barber": "Barber",
+        "time": "Time"
+      },
+      "footer": {
+        "back": "Back",
+        "next": "Next"
+      }
+    },
+    "items": {
+      "reviews": "reviews",
+      "premium_service": "Premium service",
+      "description": "Duration: {{duration}}min • {{price}}"
+    },
+    "summary": {
+      "title": "Booking Summary",
+      "service": "Service",
+      "barber": "Barber",
+      "date": "Date",
+      "time": "Time",
+      "status_note": "Your booking will be set to Pending until approved by the barber.",
+      "confirm": "Confirm Booking",
+      "min": "min",
+      "total_price": "Total Price",
+      "duration": "Duration"
+    },
+    "alerts": {
+      "received_title": "Booking Received",
+      "received_desc": "Your booking is now pending. The barber will review and approve it shortly.",
+      "failed_title": "Booking Failed",
+      "ok": "OK"
+    },
+    "time_selector": {
+      "working_hours": "Working Hours",
+      "from_to": "From {{start}} to {{end}}",
+      "no_availability": "No availability for this day.",
+      "no_slots_day": "Barber is not available on this day.",
+      "booked_times": "Booked Times",
+      "no_bookings": "No bookings for this day yet.",
+      "available_suggestions": "Available Suggestions",
+      "no_available_slots": "No available slots found.",
+      "selected_time": "Selected Time",
+      "enter_manually": "Enter manually",
+      "placeholder": "Select or enter a time...",
+      "manual": {
+        "title": "Manual Time Entry",
+        "subtitle": "Enter your preferred time (HH:MM)",
+        "hour": "Hour",
+        "minute": "Minute",
+        "note": "System will check for conflicts automatically.",
+        "apply": "Apply Time"
+      },
+      "validation": {
+        "invalid_time": "Invalid Time",
+        "invalid_time_desc": "Please enter a valid time (00-23 : 00-59)",
+        "out_of_range": "Out of Range",
+        "out_of_range_desc": "Barber works from {{start}} to {{end}}",
+        "conflict": "Time Conflict",
+        "conflict_desc": "This time overlaps with: {{start}} - {{end}} ({{service}})"
+      }
+    }
+  }
+}

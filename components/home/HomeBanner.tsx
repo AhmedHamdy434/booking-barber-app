@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Scissors } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { COLORS } from '../../constants/theme';
@@ -10,21 +11,28 @@ interface HomeBannerProps {
 }
 
 export const HomeBanner = ({ onPress }: HomeBannerProps) => {
+  const { t, i18n } = useTranslation();
+  const isRTL = i18n.language === 'ar';
+
   return (
     <View style={styles.bannerContainer}>
       <Card style={styles.bannerCard}>
-        <View style={styles.z10}>
-          <Text style={styles.bannerTitle}>Ready for a fresh look?</Text>
-          <Text style={styles.bannerSubtitle}>Book your next session with our master barbers.</Text>
+        <View style={[styles.z10, { alignItems: isRTL ? 'flex-end' : 'flex-start' }]}>
+          <Text style={[styles.bannerTitle, { textAlign: isRTL ? 'right' : 'left' }]}>
+            {t('home.banner.title')}
+          </Text>
+          <Text style={[styles.bannerSubtitle, { textAlign: isRTL ? 'right' : 'left' }]}>
+            {t('home.banner.subtitle')}
+          </Text>
           <Button 
-            title="Book Now" 
+            title={t('home.banner.book_now')} 
             variant="secondary" 
             size="sm" 
             style={styles.bannerBtn}
             onPress={onPress} 
           />
         </View>
-        <View style={styles.bannerIcon}>
+        <View style={[styles.bannerIcon, isRTL ? { left: -40 } : { right: -40 }]}>
           <Scissors color="white" size={160} />
         </View>
       </Card>
@@ -62,7 +70,6 @@ const styles = StyleSheet.create({
   },
   bannerIcon: {
     position: 'absolute',
-    right: -40,
     bottom: -40,
     opacity: 0.2,
   },
