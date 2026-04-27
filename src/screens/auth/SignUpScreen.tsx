@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
-import { Mail, Lock } from 'lucide-react-native';
+import { Mail, Lock, User } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../hooks/useAuth';
 import { Button } from '../../components/ui/Button';
@@ -8,27 +8,28 @@ import { Input } from '../../components/ui/Input';
 import { COLORS, BORDER_RADIUS } from '../../constants/theme';
 import { AuthHeader } from '../../components/auth/AuthHeader';
 
-export const LoginScreen = ({ navigation }: any) => {
+export const SignUpScreen = ({ navigation }: any) => {
   const { t, i18n } = useTranslation();
   const isRTL = i18n.language === 'ar';
 
+  const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const { signIn } = useAuth();
+  const { signUp } = useAuth();
 
-  const handleLogin = async () => {
-    if (!email || !password) {
+  const handleSignUp = async () => {
+    if (!fullName || !email || !password) {
       setError(t('auth.errors.fill_fields'));
       return;
     }
     setError('');
     setLoading(true);
     try {
-      await signIn(email, password);
+      await signUp(email, password, fullName);
     } catch (err: any) {
-      setError(err.message || t('auth.errors.login_failed'));
+      setError(err.message || t('auth.errors.signup_failed'));
     } finally {
       setLoading(false);
     }
@@ -36,16 +37,23 @@ export const LoginScreen = ({ navigation }: any) => {
 
   return (
     <KeyboardAvoidingView 
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      // behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={styles.container}
     >
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <AuthHeader 
-          title={t('auth.login.title')} 
-          subtitle={t('auth.login.subtitle')} 
+          title={t('auth.signup.title')} 
+          subtitle={t('auth.signup.subtitle')} 
         />
 
         <View>
+          <Input
+            label={t('auth.fields.full_name')}
+            placeholder={t('auth.fields.full_name_placeholder')}
+            value={fullName}
+            onChangeText={setFullName}
+            icon={<User color="#737373" size={20} />}
+          />
           <Input
             label={t('auth.fields.email')}
             placeholder={t('auth.fields.email_placeholder')}
@@ -70,16 +78,16 @@ export const LoginScreen = ({ navigation }: any) => {
           ) : null}
 
           <Button
-            title={t('auth.login.submit')}
-            onPress={handleLogin}
+            title={t('auth.signup.submit')}
+            onPress={handleSignUp}
             loading={loading}
-            style={styles.loginButton}
+            style={styles.signUpButton}
           />
 
           <View style={[styles.footer, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
-            <Text style={styles.footerText}>{t('auth.login.footer')} </Text>
-            <TouchableOpacity onPress={() => navigation.navigate('SignUp')}>
-              <Text style={styles.signUpLink}>{t('auth.login.link')}</Text>
+            <Text style={styles.footerText}>{t('auth.signup.footer')} </Text>
+            <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+              <Text style={styles.signInLink}>{t('auth.signup.link')}</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -105,10 +113,10 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   errorText: {
-    color: COLORS.error,
+    color: COLORS.destructive,
     fontSize: 14,
   },
-  loginButton: {
+  signUpButton: {
     marginTop: 16,
   },
   footer: {
@@ -116,10 +124,11 @@ const styles = StyleSheet.create({
     marginTop: 32,
   },
   footerText: {
-    color: COLORS.textMuted,
+    color: COLORS.muted,
   },
-  signUpLink: {
+  signInLink: {
     color: COLORS.primary,
     fontWeight: 'bold',
+    marginHorizontal: 4,
   },
 });

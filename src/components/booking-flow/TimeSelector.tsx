@@ -132,7 +132,6 @@ export const TimeSelector = ({
         </View>
         <ScrollView 
           horizontal 
-          inverted={isRTL}
           showsHorizontalScrollIndicator={false} 
           contentContainerStyle={isRTL ? styles.slotsGridRTL : styles.slotsGrid}
         >

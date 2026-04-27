@@ -10,7 +10,9 @@ export interface ThemeColors {
   destructive: string;
   card: string;
   success: string;
-  //  extra
+  white: string;
+  error: string;
+  textMuted: string;
   cardLight: string;
 }
 
@@ -24,6 +26,9 @@ export const lightTheme: ThemeColors = {
   destructive: '#ef4444',
   card: '#f5f5f5',
   success: '#10b981',
+  white: '#ffffff',
+  error: '#ef4444',
+  textMuted: '#737373',
   cardLight: '#f5f5f5',
 };
 
@@ -37,6 +42,9 @@ export const darkTheme: ThemeColors = {
   destructive: '#ef4444',
   card: '#171717',
   success: '#10b981',
+  white: '#ffffff',
+  error: '#ef4444',
+  textMuted: '#a3a3a3',
   cardLight: '#1c1c1c',
 };
 

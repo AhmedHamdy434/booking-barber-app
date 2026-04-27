@@ -6,11 +6,11 @@ import { useFonts, Cairo_400Regular, Cairo_700Bold } from '@expo-google-fonts/ca
 import { Inter_400Regular, Inter_700Bold } from '@expo-google-fonts/inter';
 import * as SplashScreen from 'expo-splash-screen';
 
-import { queryClient } from './lib/queryClient';
-import { AuthProvider } from './features/auth/AuthContext';
-import { RootNavigator } from './navigation/RootNavigator';
-import { ThemeProvider, useTheme } from './src/components/common/ThemeProvider';
-import { initI18n } from './src/i18n';
+import { queryClient } from '@/lib/queryClient';
+import { AuthProvider } from '@/features/auth/AuthContext';
+import { RootNavigator } from '@/navigation/RootNavigator';
+import { ThemeProvider, useTheme } from '@/components/common/ThemeProvider';
+import { initI18n } from '@/i18n';
 
 // Keep the splash screen visible while we fetch resources
 SplashScreen.preventAutoHideAsync();

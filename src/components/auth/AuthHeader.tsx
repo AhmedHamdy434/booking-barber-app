@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   subtitle: {
-    color: COLORS.textMuted,
+    color: COLORS.muted,
     textAlign: 'center',
     marginTop: 8,
   },

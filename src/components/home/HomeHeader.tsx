@@ -2,8 +2,8 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Bell } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { BORDER_RADIUS } from '../../constants/theme';
-import { useTheme } from '../../src/components/common/ThemeProvider';
+import { BORDER_RADIUS } from '@/constants/theme';
+import { useTheme } from '@/components/common/ThemeProvider';
 
 interface HomeHeaderProps {
   userName: string;

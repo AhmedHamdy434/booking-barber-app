@@ -1,7 +1,15 @@
-import React, { useState } from 'react';
-import { View, TextInput, Text, TextInputProps, StyleSheet, StyleProp, ViewStyle } from 'react-native';
-import { useTranslation } from 'react-i18next';
-import { COLORS, BORDER_RADIUS } from '../../constants/theme';
+import React, { useState } from "react";
+import {
+  View,
+  TextInput,
+  Text,
+  TextInputProps,
+  StyleSheet,
+  StyleProp,
+  ViewStyle,
+} from "react-native";
+import { useTranslation } from "react-i18next";
+import { COLORS, BORDER_RADIUS } from "../../constants/theme";
 
 interface InputProps extends TextInputProps {
   label?: string;
@@ -10,35 +18,39 @@ interface InputProps extends TextInputProps {
   icon?: React.ReactNode;
 }
 
-export const Input = ({ label, error, containerStyle, icon, ...props }: InputProps) => {
+export const Input = ({
+  label,
+  error,
+  containerStyle,
+  icon,
+  ...props
+}: InputProps) => {
   const { i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
+  const isRTL = i18n.language === "ar";
   const [isFocused, setIsFocused] = useState(false);
 
   return (
     <View style={[styles.wrapper, containerStyle]}>
-      {label && (
-        <Text style={[styles.label, { textAlign: isRTL ? 'right' : 'left' }]}>
-          {label}
-        </Text>
-      )}
-      <View 
+      {label && <Text style={styles.label}>{label}</Text>}
+      <View
         style={[
           styles.inputContainer,
-          { flexDirection: isRTL ? 'row-reverse' : 'row' },
-          error ? styles.borderError : (isFocused ? styles.borderPrimary : styles.borderDefault)
+          { flexDirection: isRTL ? "row-reverse" : "row" },
+          error
+            ? styles.borderError
+            : isFocused
+              ? styles.borderPrimary
+              : styles.borderDefault,
         ]}
       >
         {icon && (
-          <View style={[
-            isRTL ? { marginLeft: 12 } : { marginRight: 12 }
-          ]}>
+          <View style={[isRTL ? { marginLeft: 12 } : { marginRight: 12 }]}>
             {icon}
           </View>
         )}
         <TextInput
           placeholderTextColor="#737373"
-          style={[styles.input, { textAlign: isRTL ? 'right' : 'left' }]}
+          style={styles.input}
           autoCapitalize="none"
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
@@ -46,7 +58,9 @@ export const Input = ({ label, error, containerStyle, icon, ...props }: InputPro
         />
       </View>
       {error && (
-        <Text style={[styles.errorText, { textAlign: isRTL ? 'right' : 'left' }]}>
+        <Text
+          style={[styles.errorText, { textAlign: isRTL ? "right" : "left" }]}
+        >
           {error}
         </Text>
       )}
@@ -57,15 +71,17 @@ export const Input = ({ label, error, containerStyle, icon, ...props }: InputPro
 const styles = StyleSheet.create({
   wrapper: {
     marginBottom: 16,
+    alignItems: "flex-start",
   },
   label: {
-    color: COLORS.textMuted,
+    color: COLORS.muted,
     marginBottom: 8,
     marginHorizontal: 4,
     fontSize: 14,
   },
   inputContainer: {
-    alignItems: 'center',
+    // flexDirection: "row",
+    alignItems: "center",
     backgroundColor: COLORS.card,
     borderRadius: BORDER_RADIUS.md,
     paddingHorizontal: 16,
@@ -79,7 +95,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.primary,
   },
   borderError: {
-    borderColor: COLORS.error,
+    borderColor: COLORS.destructive,
   },
   input: {
     flex: 1,
@@ -87,10 +103,9 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   errorText: {
-    color: COLORS.error,
+    color: COLORS.destructive,
     fontSize: 12,
     marginTop: 4,
     marginHorizontal: 4,
   },
 });
-

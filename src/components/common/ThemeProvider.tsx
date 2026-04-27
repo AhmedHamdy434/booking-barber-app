@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useColorScheme, LayoutAnimation } from 'react-native';
-import { ThemeMode, ThemeColors, lightTheme, darkTheme } from '../../constants/theme';
+import { ThemeMode, ThemeColors, lightTheme, darkTheme } from '@/constants/theme';
 import { storage } from '../../utils/storage';
 
 interface ThemeContextType {
