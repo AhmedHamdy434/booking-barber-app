@@ -1,7 +1,8 @@
 import React from 'react';
 import { TouchableOpacity, Text, ActivityIndicator, View, StyleSheet, StyleProp, ViewStyle, TextStyle } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS, BORDER_RADIUS } from '../../constants/theme';
+import { BORDER_RADIUS, COLORS } from '@/constants/theme';
+import { useTheme } from '@/components/common/ThemeProvider';
 
 interface ButtonProps {
   onPress: () => void;
@@ -25,6 +26,7 @@ export const Button = ({
   icon,
 }: ButtonProps) => {
   const { i18n } = useTranslation();
+  const { currentTheme: COLORS, fonts } = useTheme();
   const isRTL = i18n.language === 'ar';
 
   const getVariantStyles = (): ViewStyle => {

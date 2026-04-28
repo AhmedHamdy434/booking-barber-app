@@ -1,5 +1,10 @@
 export type ThemeMode = 'light' | 'dark' | 'system';
 
+export interface ThemeFonts {
+  regular: string;
+  bold: string;
+}
+
 export interface ThemeColors {
   primary: string;
   background: string;
@@ -15,6 +20,17 @@ export interface ThemeColors {
   textMuted: string;
   cardLight: string;
 }
+
+export const FONTS = {
+  ar: {
+    regular: 'Cairo_400Regular',
+    bold: 'Cairo_700Bold',
+  },
+  en: {
+    regular: 'Inter_400Regular',
+    bold: 'Inter_700Bold',
+  },
+};
 
 export const lightTheme: ThemeColors = {
   primary: '#c5a059',

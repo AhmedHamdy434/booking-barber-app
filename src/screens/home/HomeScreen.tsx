@@ -1,4 +1,3 @@
-import React from 'react';
 import { View, ScrollView, StyleSheet } from 'react-native';
 import { useAuth } from '../../hooks/useAuth';
 import { useBookings } from '../../hooks/useBookings';

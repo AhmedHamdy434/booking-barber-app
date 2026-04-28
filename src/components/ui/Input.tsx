@@ -9,7 +9,8 @@ import {
   ViewStyle,
 } from "react-native";
 import { useTranslation } from "react-i18next";
-import { COLORS, BORDER_RADIUS } from "../../constants/theme";
+import { BORDER_RADIUS, COLORS } from "@/constants/theme";
+import { useTheme } from "@/components/common/ThemeProvider";
 
 interface InputProps extends TextInputProps {
   label?: string;
@@ -26,6 +27,7 @@ export const Input = ({
   ...props
 }: InputProps) => {
   const { i18n } = useTranslation();
+  const { currentTheme: COLORS, fonts } = useTheme();
   const isRTL = i18n.language === "ar";
   const [isFocused, setIsFocused] = useState(false);
 
