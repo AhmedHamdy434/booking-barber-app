@@ -17,7 +17,7 @@ export const HomeHeader = ({ userName }: HomeHeaderProps) => {
       <View>
         <Text style={styles.welcomeText}>{t("home.welcome_back")}</Text>
         <Text variant="bold" style={styles.profileName}>
-          {userName || "Groomer"}
+          {userName || t("home.default_user")}
         </Text>
       </View>
       <TouchableOpacity style={styles.notificationBtn}>

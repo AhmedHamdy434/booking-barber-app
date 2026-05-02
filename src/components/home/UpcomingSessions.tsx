@@ -14,12 +14,11 @@ interface UpcomingSessionsProps {
 
 export const UpcomingSessions = ({ bookings, onSeeAll }: UpcomingSessionsProps) => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
-  const dateLocale = isRTL ? ar : enUS;
+  const dateLocale = i18n.language === 'ar' ? ar : enUS;
 
   const renderBookingCard = ({ item }: { item: any }) => (
-    <Card style={[styles.bookingCard, isRTL ? { marginLeft: 16, marginRight: 0 } : { marginRight: 16 }]} glass>
-      <View style={[styles.cardHeader, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+    <Card style={styles.bookingCard} glass>
+      <View style={styles.cardHeader}>
         <View style={styles.serviceBadge}>
           <Text style={styles.serviceText}>{item.services?.name}</Text>
         </View>
@@ -28,25 +27,25 @@ export const UpcomingSessions = ({ bookings, onSeeAll }: UpcomingSessionsProps) 
         </Text>
       </View>
       
-      <View style={[styles.infoRow, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+      <View style={styles.infoRow}>
         <Calendar size={14} color="#737373" />
-        <Text style={[styles.infoText, isRTL ? { marginRight: 8, marginLeft: 0 } : { marginLeft: 8 }]}>
+        <Text style={styles.infoText}>
           {format(parseISO(item.date), 'EEEE, MMM do', { locale: dateLocale })}
         </Text>
       </View>
       
-      <View style={[styles.infoRow, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+      <View style={styles.infoRow}>
         <Clock size={14} color="#737373" />
-        <Text style={[styles.infoText, isRTL ? { marginRight: 8, marginLeft: 0 } : { marginLeft: 8 }]}>
+        <Text style={styles.infoText}>
           {item.time.slice(0, 5)}
         </Text>
       </View>
 
-      <View style={[styles.cardFooter, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+      <View style={styles.cardFooter}>
         <View style={styles.avatar}>
           <Text style={styles.avatarText}>{item.barbers?.name[0]}</Text>
         </View>
-        <Text style={[styles.barberName, isRTL ? { marginRight: 8, marginLeft: 0 } : { marginLeft: 8 }]}>
+        <Text style={styles.barberName}>
           {item.barbers?.name}
         </Text>
       </View>
@@ -55,8 +54,8 @@ export const UpcomingSessions = ({ bookings, onSeeAll }: UpcomingSessionsProps) 
 
   return (
     <View style={styles.section}>
-      <View style={[styles.sectionHeader, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
-        <Text style={[styles.sectionTitle, { textAlign: isRTL ? 'right' : 'left' }]}>
+      <View style={styles.sectionHeader}>
+        <Text style={styles.sectionTitle}>
           {t('home.upcoming.title')}
         </Text>
         {bookings.length > 0 && (
@@ -72,9 +71,8 @@ export const UpcomingSessions = ({ bookings, onSeeAll }: UpcomingSessionsProps) 
           renderItem={renderBookingCard}
           keyExtractor={(item) => item.id}
           horizontal
-          inverted={isRTL}
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={isRTL ? styles.flatListContentRTL : styles.flatListContent}
+          contentContainerStyle={styles.flatListContent}
         />
       ) : (
         <View style={styles.emptyContainer}>
@@ -90,6 +88,7 @@ export const UpcomingSessions = ({ bookings, onSeeAll }: UpcomingSessionsProps) 
   );
 };
 
+
 const styles = StyleSheet.create({
   section: {
     marginBottom: 32,
@@ -99,6 +98,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 16,
+    flexDirection: 'row',
   },
   sectionTitle: {
     color: COLORS.text,
@@ -111,23 +111,21 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   flatListContent: {
-    paddingLeft: 24,
-    paddingRight: 8,
-  },
-  flatListContentRTL: {
-    paddingRight: 24,
-    paddingLeft: 8,
+    paddingStart: 24,
+    paddingEnd: 8,
   },
   bookingCard: {
     width: 288,
+    marginEnd: 16,
   },
   cardHeader: {
     justifyContent: 'space-between',
     alignItems: 'flex-start',
     marginBottom: 12,
+    flexDirection: 'row',
   },
   serviceBadge: {
-    backgroundColor: 'rgba(14, 165, 233, 0.2)',
+    backgroundColor: 'rgba(197, 160, 89, 0.2)',
     paddingHorizontal: 12,
     paddingVertical: 4,
     borderRadius: BORDER_RADIUS.full,
@@ -145,10 +143,12 @@ const styles = StyleSheet.create({
   infoRow: {
     alignItems: 'center',
     marginBottom: 8,
+    flexDirection: 'row',
   },
   infoText: {
     color: COLORS.text,
     fontSize: 14,
+    marginStart: 8,
   },
   cardFooter: {
     marginTop: 16,
@@ -156,6 +156,7 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     borderTopWidth: 1,
     borderTopColor: 'rgba(255, 255, 255, 0.05)',
+    flexDirection: 'row',
   },
   avatar: {
     width: 32,
@@ -173,6 +174,7 @@ const styles = StyleSheet.create({
   barberName: {
     color: COLORS.text,
     fontSize: 14,
+    marginStart: 8,
   },
   emptyContainer: {
     paddingHorizontal: 24,

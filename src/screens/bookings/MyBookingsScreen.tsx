@@ -9,8 +9,7 @@ import { BookingTabs } from '../../components/bookings/BookingTabs';
 import { EmptyBookings } from '../../components/bookings/EmptyBookings';
 
 export const MyBookingsScreen = ({ navigation }: any) => {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
+  const { t } = useTranslation();
   
   const [activeTab, setActiveTab] = useState<'upcoming' | 'past'>('upcoming');
   const { upcomingBookings, pastBookings, isLoading, refetch } = useBookings();
@@ -31,8 +30,8 @@ export const MyBookingsScreen = ({ navigation }: any) => {
 
   return (
     <View style={styles.container}>
-      <View style={[styles.screenHeader, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
-        <Text style={[styles.screenTitle, { textAlign: isRTL ? 'right' : 'left' }]}>
+      <View style={styles.screenHeader}>
+        <Text style={styles.screenTitle}>
           {t('bookings.title')}
         </Text>
         <TouchableOpacity 
@@ -76,9 +75,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 24,
     marginBottom: 24,
+    flexDirection: 'row',
   },
   addButton: {
-    backgroundColor: 'rgba(14, 165, 233, 0.1)',
+    backgroundColor: 'rgba(197, 160, 89, 0.1)',
     padding: 8,
     borderRadius: 12,
   },
@@ -86,6 +86,7 @@ const styles = StyleSheet.create({
     color: COLORS.text,
     fontSize: 30,
     fontWeight: 'bold',
+    textAlign: 'auto',
   },
   listContent: {
     paddingHorizontal: 24,

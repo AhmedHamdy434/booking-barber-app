@@ -13,8 +13,7 @@ interface TimeSlotsProps {
 }
 
 export const TimeSlots = ({ slots, occupiedSlots, selectedTime, onTimeSelect, isLoading }: TimeSlotsProps) => {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
+  const { t } = useTranslation();
 
   if (isLoading) {
     return <ActivityIndicator color={COLORS.primary} style={styles.loader} />;
@@ -29,7 +28,7 @@ export const TimeSlots = ({ slots, occupiedSlots, selectedTime, onTimeSelect, is
   }
 
   return (
-    <View style={[styles.slotsGrid, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+    <View style={styles.slotsGrid}>
       {slots.map((slot, i) => {
         const isOccupied = occupiedSlots.includes(slot);
         const isSelected = selectedTime === slot;
@@ -54,6 +53,7 @@ export const TimeSlots = ({ slots, occupiedSlots, selectedTime, onTimeSelect, is
   );
 };
 
+
 const styles = StyleSheet.create({
   loader: {
     marginVertical: 32,
@@ -61,6 +61,7 @@ const styles = StyleSheet.create({
   slotsGrid: {
     flexWrap: 'wrap',
     justifyContent: 'space-between',
+    flexDirection: 'row',
   },
   slotItem: {
     width: '31%',

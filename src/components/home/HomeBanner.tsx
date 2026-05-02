@@ -12,18 +12,12 @@ interface HomeBannerProps {
 }
 
 export const HomeBanner = ({ onPress }: HomeBannerProps) => {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === "ar";
+  const { t } = useTranslation();
 
   return (
     <View style={styles.bannerContainer}>
       <Card style={styles.bannerCard}>
-        <View
-          style={[
-            styles.z10,
-            { alignItems: isRTL ? "flex-end" : "flex-start" },
-          ]}
-        >
+        <View style={styles.z10}>
           <Text
             variant="bold"
             style={styles.bannerTitle}
@@ -43,15 +37,14 @@ export const HomeBanner = ({ onPress }: HomeBannerProps) => {
             onPress={onPress}
           />
         </View>
-        <View
-          style={[styles.bannerIcon, isRTL ? { left: -40 } : { right: -40 }]}
-        >
+        <View style={styles.bannerIcon}>
           <Scissors color="white" size={160} />
         </View>
       </Card>
     </View>
   );
 };
+
 
 const styles = StyleSheet.create({
   bannerContainer: {
@@ -66,6 +59,7 @@ const styles = StyleSheet.create({
   },
   z10: {
     zIndex: 10,
+    alignItems: "flex-start",
   },
   bannerTitle: {
     color: COLORS.white,
@@ -84,6 +78,7 @@ const styles = StyleSheet.create({
   bannerIcon: {
     position: "absolute",
     bottom: -40,
+    end: -40,
     opacity: 0.2,
   },
 });

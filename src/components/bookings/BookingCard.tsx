@@ -17,8 +17,7 @@ interface BookingCardProps {
 
 export const BookingCard = ({ item, isUpcoming, onCancel, isCancelling }: BookingCardProps) => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
-  const dateLocale = isRTL ? ar : enUS;
+  const dateLocale = i18n.language === 'ar' ? ar : enUS;
 
   const statusStyle = item.status === 'confirmed' ? styles.statusConfirmed : 
                      item.status === 'pending' ? styles.statusPending :
@@ -27,16 +26,16 @@ export const BookingCard = ({ item, isUpcoming, onCancel, isCancelling }: Bookin
 
   return (
     <Card style={styles.card} glass={isUpcoming}>
-      <View style={[styles.cardHeader, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
-        <View style={[styles.headerLeft, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+      <View style={styles.cardHeader}>
+        <View style={styles.headerLeft}>
           <View style={styles.iconWrapper}>
             <Scissors color={COLORS.primary} size={18} />
           </View>
-          <View style={[styles.headerText, isRTL ? { marginRight: 12, marginLeft: 0 } : { marginLeft: 12 }]}>
-            <Text style={[styles.serviceName, { textAlign: isRTL ? 'right' : 'left' }]}>
+          <View style={styles.headerText}>
+            <Text style={styles.serviceName}>
               {item.services?.name}
             </Text>
-            <Text style={[styles.statusText, statusStyle, { textAlign: isRTL ? 'right' : 'left' }]}>
+            <Text style={[styles.statusText, statusStyle]}>
               {t(`bookings.card.status.${item.status}`)}
             </Text>
           </View>
@@ -44,33 +43,33 @@ export const BookingCard = ({ item, isUpcoming, onCancel, isCancelling }: Bookin
         <Text style={styles.price}>${item.services?.price}</Text>
       </View>
 
-      <View style={[styles.infoContainer, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
-        <View style={[styles.infoItem, isRTL ? { marginLeft: 24, marginRight: 0 } : { marginRight: 24 }, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+      <View style={styles.infoContainer}>
+        <View style={styles.infoItem}>
           <Calendar size={14} color="#737373" />
-          <Text style={[styles.infoText, isRTL ? { marginRight: 8, marginLeft: 0 } : { marginLeft: 8 }]}>
+          <Text style={styles.infoText}>
             {format(parseISO(item.date), 'EEE, MMM d', { locale: dateLocale })}
           </Text>
         </View>
-        <View style={[styles.infoItem, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+        <View style={styles.infoItem}>
           <Clock size={14} color="#737373" />
-          <Text style={[styles.infoText, isRTL ? { marginRight: 8, marginLeft: 0 } : { marginLeft: 8 }]}>
+          <Text style={styles.infoText}>
             {item.time.slice(0, 5)}
           </Text>
         </View>
       </View>
 
-      <View style={[styles.barberRow, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+      <View style={styles.barberRow}>
         <View style={styles.avatar}>
           <Text style={styles.avatarText}>{item.barbers?.name[0]}</Text>
         </View>
-        <Text style={[styles.barberLabel, isRTL ? { marginRight: 8, marginLeft: 0 } : { marginLeft: 8 }]}>
+        <Text style={styles.barberLabel}>
           {t('bookings.card.barber')}{' '}
           <Text style={styles.barberValue}>{item.barbers?.name}</Text>
         </Text>
       </View>
 
       {isUpcoming && item.status !== 'cancelled' && (
-        <View style={[styles.buttonRow, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+        <View style={styles.buttonRow}>
           <Button 
             title={t('bookings.card.reschedule')} 
             variant="outline" 
@@ -92,6 +91,7 @@ export const BookingCard = ({ item, isUpcoming, onCancel, isCancelling }: Bookin
   );
 };
 
+
 const styles = StyleSheet.create({
   card: {
     marginBottom: 16,
@@ -100,26 +100,31 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 16,
+    flexDirection: 'row',
   },
   headerLeft: {
     alignItems: 'center',
+    flexDirection: 'row',
   },
   iconWrapper: {
-    backgroundColor: 'rgba(14, 165, 233, 0.1)',
+    backgroundColor: 'rgba(197, 160, 89, 0.1)',
     padding: 8,
     borderRadius: BORDER_RADIUS.md,
   },
   headerText: {
+    marginStart: 12,
   },
   serviceName: {
     color: COLORS.text,
     fontWeight: 'bold',
     fontSize: 18,
+    textAlign: 'auto',
   },
   statusText: {
     fontSize: 12,
     fontWeight: 'bold',
     textTransform: 'uppercase',
+    textAlign: 'auto',
   },
   statusConfirmed: { color: COLORS.success },
   statusPending: { color: '#eab308' },
@@ -133,19 +138,25 @@ const styles = StyleSheet.create({
   },
   infoContainer: {
     flexWrap: 'wrap',
+    flexDirection: 'row',
   },
   infoItem: {
     alignItems: 'center',
     marginBottom: 8,
+    marginEnd: 24,
+    flexDirection: 'row',
   },
   infoText: {
     color: COLORS.textMuted,
     fontSize: 14,
+    marginStart: 8,
+    textAlign: 'auto',
   },
   barberRow: {
     alignItems: 'center',
     marginTop: 8,
     marginBottom: 16,
+    flexDirection: 'row',
   },
   avatar: {
     width: 24,
@@ -163,6 +174,8 @@ const styles = StyleSheet.create({
   barberLabel: {
     color: COLORS.textMuted,
     fontSize: 12,
+    marginStart: 8,
+    textAlign: 'auto',
   },
   barberValue: {
     color: COLORS.text,
@@ -172,6 +185,7 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     borderTopWidth: 1,
     borderTopColor: 'rgba(255, 255, 255, 0.05)',
+    flexDirection: 'row',
   },
   flex1: { flex: 1 },
 });

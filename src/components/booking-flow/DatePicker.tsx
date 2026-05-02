@@ -13,8 +13,7 @@ interface DatePickerProps {
 
 export const DatePicker = ({ dates, selectedDate, onDateSelect }: DatePickerProps) => {
   const { i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
-  const dateLocale = isRTL ? ar : enUS;
+  const dateLocale = i18n.language === 'ar' ? ar : enUS;
 
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.dateScroll}>
@@ -47,7 +46,7 @@ const styles = StyleSheet.create({
     marginBottom: 32,
   },
   dateItem: {
-    marginRight: 12,
+    marginEnd: 12,
     alignItems: 'center',
     justifyContent: 'center',
     width: 64,
@@ -65,10 +64,12 @@ const styles = StyleSheet.create({
   },
   dateDay: {
     fontSize: 12,
+    textAlign: 'auto',
   },
   dateNum: {
     fontSize: 20,
     fontWeight: 'bold',
+    textAlign: 'auto',
   },
   textWhite80: { color: 'rgba(255, 255, 255, 0.8)' },
   textWhite: { color: '#fff' },

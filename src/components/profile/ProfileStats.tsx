@@ -5,12 +5,11 @@ import { Card } from '../ui/Card';
 import { COLORS } from '../../constants/theme';
 
 export const ProfileStats = () => {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
+  const { t } = useTranslation();
 
   return (
-    <View style={[styles.statsContainer, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
-      <Card style={[styles.statCard, isRTL ? styles.ml8 : styles.mr8]}>
+    <View style={styles.statsContainer}>
+      <Card style={[styles.statCard, styles.me8]}>
         <Text style={styles.statValue}>12</Text>
         <Text style={styles.statLabel}>{t('profile.stats.visits')}</Text>
       </Card>
@@ -18,7 +17,7 @@ export const ProfileStats = () => {
         <Text style={styles.statValue}>5</Text>
         <Text style={styles.statLabel}>{t('profile.stats.reviews')}</Text>
       </Card>
-      <Card style={[styles.statCard, isRTL ? styles.mr8 : styles.ml8]}>
+      <Card style={[styles.statCard, styles.ms8]}>
         <Text style={styles.statValue}>{t('profile.stats.elite')}</Text>
         <Text style={styles.statLabel}>{t('profile.stats.tier')}</Text>
       </Card>
@@ -26,11 +25,13 @@ export const ProfileStats = () => {
   );
 };
 
+
 const styles = StyleSheet.create({
   statsContainer: {
     paddingHorizontal: 24,
     marginBottom: 32,
     justifyContent: 'space-between',
+    flexDirection: 'row',
   },
   statCard: {
     flex: 1,
@@ -46,7 +47,7 @@ const styles = StyleSheet.create({
     color: COLORS.textMuted,
     fontSize: 12,
   },
-  mr8: { marginRight: 8 },
+  me8: { marginEnd: 8 },
   mx8: { marginHorizontal: 8 },
-  ml8: { marginLeft: 8 },
+  ms8: { marginStart: 8 },
 });

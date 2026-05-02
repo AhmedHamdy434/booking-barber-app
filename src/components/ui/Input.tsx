@@ -26,9 +26,7 @@ export const Input = ({
   icon,
   ...props
 }: InputProps) => {
-  const { i18n } = useTranslation();
-  const { currentTheme: COLORS, fonts } = useTheme();
-  const isRTL = i18n.language === "ar";
+  const { currentTheme: COLORS } = useTheme();
   const [isFocused, setIsFocused] = useState(false);
 
   return (
@@ -37,35 +35,26 @@ export const Input = ({
       <View
         style={[
           styles.inputContainer,
-          { flexDirection: isRTL ? "row-reverse" : "row" },
-          error
-            ? styles.borderError
-            : isFocused
-              ? styles.borderPrimary
-              : styles.borderDefault,
+          {
+            borderColor: error
+              ? COLORS.destructive
+              : isFocused
+                ? COLORS.primary
+                : COLORS.border,
+          },
         ]}
       >
-        {icon && (
-          <View style={[isRTL ? { marginLeft: 12 } : { marginRight: 12 }]}>
-            {icon}
-          </View>
-        )}
+        {icon && <View style={styles.iconContainer}>{icon}</View>}
         <TextInput
-          placeholderTextColor="#737373"
-          style={styles.input}
+          placeholderTextColor={COLORS.muted}
+          style={[styles.input, { color: COLORS.text }]}
           autoCapitalize="none"
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           {...props}
         />
       </View>
-      {error && (
-        <Text
-          style={[styles.errorText, { textAlign: isRTL ? "right" : "left" }]}
-        >
-          {error}
-        </Text>
-      )}
+      {error && <Text style={styles.errorText}>{error}</Text>}
     </View>
   );
 };
@@ -82,7 +71,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   inputContainer: {
-    // flexDirection: "row",
+    flexDirection: "row",
     alignItems: "center",
     backgroundColor: COLORS.card,
     borderRadius: BORDER_RADIUS.md,
@@ -104,10 +93,14 @@ const styles = StyleSheet.create({
     color: COLORS.text,
     fontSize: 16,
   },
+  iconContainer: {
+    marginEnd: 12,
+  },
   errorText: {
     color: COLORS.destructive,
     fontSize: 12,
     marginTop: 4,
     marginHorizontal: 4,
+    textAlign: "auto",
   },
 });

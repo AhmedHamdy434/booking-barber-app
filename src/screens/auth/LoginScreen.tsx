@@ -86,17 +86,13 @@ export const LoginScreen = ({ navigation }: any) => {
             style={styles.loginButton}
           />
 
-          <View
-            style={[
-              styles.footer,
-              { flexDirection: isRTL ? "row-reverse" : "row" },
-            ]}
-          >
+          <View style={styles.footer}>
             <Text style={styles.footerText}>{t("auth.login.footer")} </Text>
             <TouchableOpacity onPress={() => navigation.navigate("SignUp")}>
               <Text style={styles.signUpLink}>{t("auth.login.link")}</Text>
             </TouchableOpacity>
           </View>
+
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -129,6 +125,7 @@ const styles = StyleSheet.create({
   footer: {
     justifyContent: "center",
     marginTop: 32,
+    flexDirection: "row",
   },
   footerText: {
     color: COLORS.muted,

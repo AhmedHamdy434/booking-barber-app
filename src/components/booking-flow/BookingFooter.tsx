@@ -13,21 +13,21 @@ interface BookingFooterProps {
 }
 
 export const BookingFooter = ({ price, duration, onConfirm, disabled, isLoading }: BookingFooterProps) => {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
+  const { t } = useTranslation();
 
   return (
     <View style={styles.footer}>
-      <View style={[styles.footerInfo, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
-        <View style={{ alignItems: isRTL ? 'flex-end' : 'flex-start' }}>
+      <View style={styles.footerInfo}>
+        <View style={styles.alignStart}>
           <Text style={styles.footerLabel}>{t('booking_flow.summary.total_price')}</Text>
           <Text style={styles.footerValue}>${price}</Text>
         </View>
-        <View style={{ alignItems: isRTL ? 'flex-start' : 'flex-end' }}>
+        <View style={styles.alignEnd}>
           <Text style={styles.footerLabel}>{t('booking_flow.summary.duration')}</Text>
           <Text style={styles.footerValueBold}>{duration} {t('booking_flow.summary.min')}</Text>
         </View>
       </View>
+
       <Button 
         title={t('booking_flow.summary.confirm')} 
         disabled={disabled}
@@ -49,19 +49,29 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 16,
+    flexDirection: 'row',
+  },
+  alignStart: {
+    alignItems: 'flex-start',
+  },
+  alignEnd: {
+    alignItems: 'flex-end',
   },
   footerLabel: {
     color: COLORS.textMuted,
     fontSize: 10,
     textTransform: 'uppercase',
+    textAlign: 'auto',
   },
   footerValue: {
     color: COLORS.text,
     fontSize: 24,
     fontWeight: 'bold',
+    textAlign: 'auto',
   },
   footerValueBold: {
     color: COLORS.text,
     fontWeight: 'bold',
+    textAlign: 'auto',
   },
 });

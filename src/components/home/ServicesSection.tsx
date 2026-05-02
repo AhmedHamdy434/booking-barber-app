@@ -9,8 +9,7 @@ interface ServicesSectionProps {
 }
 
 export const ServicesSection = ({ onServicePress }: ServicesSectionProps) => {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
+  const { t } = useTranslation();
 
   const services = [
     { name: t('home.services.items.haircut'), key: 'haircut' },
@@ -21,23 +20,23 @@ export const ServicesSection = ({ onServicePress }: ServicesSectionProps) => {
 
   return (
     <View style={styles.servicesSection}>
-      <Text style={[styles.sectionTitle, { textAlign: isRTL ? 'right' : 'left' }]}>
+      <Text style={styles.sectionTitle}>
         {t('home.services.title')}
       </Text>
-      <View style={[styles.servicesGrid, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+      <View style={styles.servicesGrid}>
         {services.map((service, i) => (
           <TouchableOpacity 
             key={i} 
             style={styles.serviceItem}
             onPress={onServicePress}
           >
-            <View style={[styles.serviceIconContainer, { alignSelf: isRTL ? 'flex-end' : 'flex-start' }]}>
+            <View style={styles.serviceIconContainer}>
               <Scissors color={COLORS.primary} size={20} />
             </View>
-            <Text style={[styles.serviceItemTitle, { textAlign: isRTL ? 'right' : 'left' }]}>
+            <Text style={styles.serviceItemTitle}>
               {service.name}
             </Text>
-            <Text style={[styles.serviceItemSubtitle, { textAlign: isRTL ? 'right' : 'left' }]}>
+            <Text style={styles.serviceItemSubtitle}>
               {t('home.services.premium_styling')}
             </Text>
           </TouchableOpacity>
@@ -46,6 +45,7 @@ export const ServicesSection = ({ onServicePress }: ServicesSectionProps) => {
     </View>
   );
 };
+
 
 const styles = StyleSheet.create({
   servicesSection: {
@@ -56,11 +56,13 @@ const styles = StyleSheet.create({
     color: COLORS.text,
     fontSize: 18,
     fontWeight: 'bold',
+    textAlign: 'auto',
   },
   servicesGrid: {
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     marginTop: 16,
+    flexDirection: 'row',
   },
   serviceItem: {
     width: '48%',
@@ -72,21 +74,24 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
   },
   serviceIconContainer: {
-    backgroundColor: 'rgba(14, 165, 233, 0.1)',
+    backgroundColor: 'rgba(197, 160, 89, 0.1)',
     width: 40,
     height: 40,
     borderRadius: BORDER_RADIUS.md,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12,
+    alignSelf: 'flex-start',
   },
   serviceItemTitle: {
     color: COLORS.text,
     fontWeight: 'bold',
     marginBottom: 4,
+    textAlign: 'auto',
   },
   serviceItemSubtitle: {
     color: COLORS.textMuted,
     fontSize: 12,
+    textAlign: 'auto',
   },
 });

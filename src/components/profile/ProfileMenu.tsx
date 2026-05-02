@@ -1,13 +1,13 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { ChevronRight, User, Bell, CreditCard, Shield, Settings, ChevronLeft } from 'lucide-react-native';
+import { ChevronRight, User, Bell, CreditCard, Shield, Settings } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
 import { COLORS, BORDER_RADIUS } from '../../constants/theme';
 
 export const ProfileMenu = () => {
   const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
+  const isRTL  = i18n.language === "ar";
 
   const menuItems = [
     { 
@@ -39,7 +39,7 @@ export const ProfileMenu = () => {
 
   return (
     <View style={styles.menuSection}>
-      <Text style={[styles.sectionTitle, { textAlign: isRTL ? 'right' : 'left' }]}>
+      <Text style={styles.sectionTitle}>
         {t('profile.menu.settings_section')}
       </Text>
       <Card style={styles.menuCard}>
@@ -48,34 +48,30 @@ export const ProfileMenu = () => {
             key={index}
             style={[
               styles.menuItem,
-              { flexDirection: isRTL ? 'row-reverse' : 'row' },
               index !== menuItems.length - 1 && styles.borderBottom
             ]}
           >
-            <View style={[styles.menuItemLeft, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
-              <View style={[styles.menuIconContainer, isRTL ? { marginLeft: 16, marginRight: 0 } : { marginRight: 16 }]}>
+            <View style={styles.menuItemLeft}>
+              <View style={styles.menuIconContainer}>
                 {item.icon}
               </View>
               <View>
-                <Text style={[styles.menuItemLabel, { textAlign: isRTL ? 'right' : 'left' }]}>
+                <Text style={styles.menuItemLabel}>
                   {item.label}
                 </Text>
-                <Text style={[styles.menuItemSub, { textAlign: isRTL ? 'right' : 'left' }]}>
+                <Text style={styles.menuItemSub}>
                   {item.sub}
                 </Text>
               </View>
             </View>
-            {isRTL ? (
-              <ChevronLeft size={18} color="#404040" />
-            ) : (
-              <ChevronRight size={18} color="#404040" />
-            )}
+            <ChevronRight size={18} color="#404040" style={{ transform: [{ scaleX: isRTL ? -1 : 1 }] }} />
           </TouchableOpacity>
         ))}
       </Card>
     </View>
   );
 };
+
 
 const styles = StyleSheet.create({
   menuSection: {
@@ -98,6 +94,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
+    flexDirection: 'row',
   },
   borderBottom: {
     borderBottomWidth: 1,
@@ -105,11 +102,13 @@ const styles = StyleSheet.create({
   },
   menuItemLeft: {
     alignItems: 'center',
+    flexDirection: 'row',
   },
   menuIconContainer: {
     backgroundColor: COLORS.background,
     padding: 8,
     borderRadius: BORDER_RADIUS.md,
+    marginEnd: 16,
   },
   menuItemLabel: {
     color: COLORS.text,

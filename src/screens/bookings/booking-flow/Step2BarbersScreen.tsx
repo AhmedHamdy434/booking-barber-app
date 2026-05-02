@@ -8,8 +8,7 @@ import { BarberItem } from '../../../components/booking-flow/BarberItem';
 import { StepProgressBar } from '../../../components/booking-flow/StepProgressBar';
 
 export const Step2BarbersScreen = ({ navigation }: any) => {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
+  const { t } = useTranslation();
   
   const { data: barbers, isLoading } = useBarbers();
   const { setBarber, selectedBarber } = useBookingFlow();
@@ -42,7 +41,7 @@ export const Step2BarbersScreen = ({ navigation }: any) => {
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.listContent}
         ListHeaderComponent={
-          <Text style={[styles.headerText, { textAlign: isRTL ? 'right' : 'left' }]}>
+          <Text style={styles.headerText}>
             {t('booking_flow.steps.barbers_header')}
           </Text>
         }
@@ -50,6 +49,7 @@ export const Step2BarbersScreen = ({ navigation }: any) => {
     </View>
   );
 };
+
 
 const styles = StyleSheet.create({
   container: {
@@ -62,6 +62,7 @@ const styles = StyleSheet.create({
   headerText: {
     color: COLORS.textMuted,
     marginBottom: 24,
+    textAlign: 'auto',
   },
   centered: {
     flex: 1,

@@ -9,11 +9,10 @@ interface BookingTabsProps {
 }
 
 export const BookingTabs = ({ activeTab, onTabChange }: BookingTabsProps) => {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
+  const { t } = useTranslation();
 
   return (
-    <View style={[styles.tabsContainer, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+    <View style={styles.tabsContainer}>
       <TouchableOpacity 
         onPress={() => onTabChange('upcoming')}
         style={[styles.tab, activeTab === 'upcoming' && styles.activeTab]}
@@ -31,6 +30,7 @@ export const BookingTabs = ({ activeTab, onTabChange }: BookingTabsProps) => {
         </Text>
       </TouchableOpacity>
     </View>
+
   );
 };
 
@@ -38,6 +38,7 @@ const styles = StyleSheet.create({
   tabsContainer: {
     paddingHorizontal: 24,
     marginBottom: 24,
+    flexDirection: 'row',
   },
   tab: {
     flex: 1,

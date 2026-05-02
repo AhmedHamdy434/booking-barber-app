@@ -8,8 +8,7 @@ interface StepProgressBarProps {
 }
 
 export const StepProgressBar = ({ currentStep }: StepProgressBarProps) => {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
+  const { t } = useTranslation();
   
   const steps = [
     t('booking_flow.steps.labels.service'),
@@ -18,7 +17,7 @@ export const StepProgressBar = ({ currentStep }: StepProgressBarProps) => {
   ];
 
   return (
-    <View style={[styles.container, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+    <View style={styles.container}>
       {steps.map((step, index) => {
         const isActive = index <= currentStep;
         const isLast = index === steps.length - 1;
@@ -59,6 +58,7 @@ export const StepProgressBar = ({ currentStep }: StepProgressBarProps) => {
   );
 };
 
+
 const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
@@ -67,6 +67,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.background,
     borderBottomWidth: 1,
     borderBottomColor: COLORS.border,
+    flexDirection: 'row',
   },
   stepWrapper: {
     alignItems: 'center',
@@ -109,6 +110,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     marginTop: 6,
     textTransform: 'uppercase',
+    textAlign: 'auto',
   },
   labelActive: {
     color: COLORS.primary,

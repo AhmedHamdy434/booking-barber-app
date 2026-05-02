@@ -26,8 +26,8 @@ export const TimeSelector = ({
   isLoading,
   serviceDuration
 }: TimeSelectorProps) => {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
+  const { t } = useTranslation();
+  const { currentTheme: COLORS } = useTheme();
 
   const [manualModalVisible, setManualModalVisible] = useState(false);
   const [manualHH, setManualHH] = useState('');
@@ -79,61 +79,61 @@ export const TimeSelector = ({
   return (
     <View style={styles.container}>
       <View style={styles.section}>
-        <View style={[styles.sectionHeader, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+        <View style={styles.sectionHeader}>
           <Clock size={18} color={COLORS.primary} />
-          <Text style={[styles.sectionTitle, { textAlign: isRTL ? 'right' : 'left' }]}>
+          <Text style={styles.sectionTitle}>
             {t('booking_flow.time_selector.working_hours')}
           </Text>
         </View>
         {workingHours ? (
-          <View style={[styles.hoursBadge, { alignSelf: isRTL ? 'flex-end' : 'flex-start' }]}>
+          <View style={styles.hoursBadge}>
             <Text style={styles.hoursText}>
               {t('booking_flow.time_selector.from_to', { start: workingHours.start, end: workingHours.end })}
             </Text>
           </View>
         ) : (
-          <Text style={[styles.errorText, { textAlign: isRTL ? 'right' : 'left' }]}>
+          <Text style={styles.errorText}>
             {t('booking_flow.time_selector.no_availability')}
           </Text>
         )}
       </View>
 
       <View style={styles.section}>
-        <View style={[styles.sectionHeader, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+        <View style={styles.sectionHeader}>
           <AlertCircle size={18} color={COLORS.error} />
-          <Text style={[styles.sectionTitle, { textAlign: isRTL ? 'right' : 'left' }]}>
+          <Text style={styles.sectionTitle}>
             {t('booking_flow.time_selector.booked_times')}
           </Text>
         </View>
         {occupiedRanges.length > 0 ? (
           <View style={styles.rangesContainer}>
             {occupiedRanges.map((range, index) => (
-              <View key={index} style={[styles.rangeItem, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+              <View key={index} style={styles.rangeItem}>
                 <View style={styles.dot} />
-                <Text style={[styles.rangeText, { textAlign: isRTL ? 'right' : 'left' }]}>
+                <Text style={styles.rangeText}>
                   {range.start} - {range.end} <Text style={styles.serviceName}>({range.service})</Text>
                 </Text>
               </View>
             ))}
           </View>
         ) : (
-          <Text style={[styles.mutedText, { textAlign: isRTL ? 'right' : 'left' }]}>
+          <Text style={styles.mutedText}>
             {t('booking_flow.time_selector.no_bookings')}
           </Text>
         )}
       </View>
 
       <View style={styles.section}>
-        <View style={[styles.sectionHeader, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+        <View style={styles.sectionHeader}>
           <CheckCircle2 size={18} color={COLORS.success} />
-          <Text style={[styles.sectionTitle, { textAlign: isRTL ? 'right' : 'left' }]}>
+          <Text style={styles.sectionTitle}>
             {t('booking_flow.time_selector.available_suggestions')}
           </Text>
         </View>
         <ScrollView 
           horizontal 
           showsHorizontalScrollIndicator={false} 
-          contentContainerStyle={isRTL ? styles.slotsGridRTL : styles.slotsGrid}
+          contentContainerStyle={styles.slotsGrid}
         >
           {availableSlots.length > 0 ? (
             availableSlots.map((slot, index) => (
@@ -156,7 +156,7 @@ export const TimeSelector = ({
               </TouchableOpacity>
             ))
           ) : (
-            <Text style={[styles.mutedText, { textAlign: isRTL ? 'right' : 'left' }]}>
+            <Text style={styles.mutedText}>
               {t('booking_flow.time_selector.no_available_slots')}
             </Text>
           )}
@@ -164,25 +164,24 @@ export const TimeSelector = ({
       </View>
 
       <View style={styles.inputSection}>
-        <View style={[styles.inputLabelRow, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+        <View style={styles.inputLabelRow}>
           <Text style={styles.label}>{t('booking_flow.time_selector.selected_time')}</Text>
           <TouchableOpacity 
-            style={[styles.manualBtn, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}
+            style={styles.manualBtn}
             onPress={() => setManualModalVisible(true)}
           >
             <Edit3 size={16} color={COLORS.primary} />
-            <Text style={[styles.manualBtnText, isRTL ? { marginRight: 4, marginLeft: 0 } : { marginLeft: 4 }]}>
+            <Text style={styles.manualBtnText}>
               {t('booking_flow.time_selector.enter_manually')}
             </Text>
           </TouchableOpacity>
         </View>
         
-        <View style={[styles.timeInput, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+        <View style={styles.timeInput}>
           <Clock size={20} color={COLORS.primary} />
           <Text style={[
             styles.timeInputValue, 
-            !selectedTime && styles.placeholder,
-            isRTL ? { marginRight: 12, marginLeft: 0 } : { marginLeft: 12 }
+            !selectedTime && styles.placeholder
           ]}>
             {selectedTime || t('booking_flow.time_selector.placeholder')}
           </Text>
@@ -197,7 +196,7 @@ export const TimeSelector = ({
       >
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
-            <View style={[styles.modalHeader, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+            <View style={styles.modalHeader}>
               <Text style={styles.modalTitle}>{t('booking_flow.time_selector.manual.title')}</Text>
               <TouchableOpacity onPress={() => setManualModalVisible(false)}>
                 <X size={24} color={COLORS.textMuted} />
@@ -207,7 +206,7 @@ export const TimeSelector = ({
             <View style={styles.modalBody}>
               <Text style={styles.modalSub}>{t('booking_flow.time_selector.manual.subtitle')}</Text>
               
-              <View style={[styles.timeInputsRow, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+              <View style={styles.timeInputsRow}>
                 <View style={styles.inputBox}>
                   <Text style={styles.inputLabel}>{t('booking_flow.time_selector.manual.hour')}</Text>
                   <TextInput
@@ -236,9 +235,9 @@ export const TimeSelector = ({
                 </View>
               </View>
 
-              <View style={[styles.modalNote, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+              <View style={styles.modalNote}>
                 <AlertCircle size={14} color={COLORS.textMuted} />
-                <Text style={[styles.noteText, isRTL ? { marginRight: 8, marginLeft: 0 } : { marginLeft: 8 }]}>
+                <Text style={styles.noteText}>
                   {t('booking_flow.time_selector.manual.note')}
                 </Text>
               </View>
@@ -258,6 +257,7 @@ export const TimeSelector = ({
   );
 };
 
+
 const styles = StyleSheet.create({
   container: {
     gap: 24,
@@ -268,6 +268,7 @@ const styles = StyleSheet.create({
   sectionHeader: {
     alignItems: 'center',
     gap: 8,
+    flexDirection: 'row',
   },
   sectionTitle: {
     color: COLORS.text,
@@ -275,14 +276,16 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   hoursBadge: {
-    backgroundColor: 'rgba(14, 165, 233, 0.1)',
+    backgroundColor: 'rgba(197, 160, 89, 0.1)',
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderRadius: BORDER_RADIUS.md,
+    alignSelf: 'flex-start',
   },
   hoursText: {
     color: COLORS.primary,
     fontWeight: 'bold',
+    textAlign: 'auto',
   },
   rangesContainer: {
     backgroundColor: 'rgba(239, 68, 68, 0.05)',
@@ -295,6 +298,7 @@ const styles = StyleSheet.create({
   rangeItem: {
     alignItems: 'center',
     gap: 8,
+    flexDirection: 'row',
   },
   dot: {
     width: 6,
@@ -305,6 +309,7 @@ const styles = StyleSheet.create({
   rangeText: {
     color: COLORS.text,
     fontSize: 14,
+    textAlign: 'auto',
   },
   serviceName: {
     color: COLORS.textMuted,
@@ -312,11 +317,8 @@ const styles = StyleSheet.create({
   },
   slotsGrid: {
     gap: 12,
-    paddingRight: 24,
-  },
-  slotsGridRTL: {
-    gap: 12,
-    paddingLeft: 24,
+    paddingEnd: 24,
+    paddingStart: 24,
   },
   slotBtn: {
     backgroundColor: COLORS.card,
@@ -364,11 +366,13 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     borderRadius: BORDER_RADIUS.lg,
     padding: 16,
+    flexDirection: 'row',
   },
   timeInputValue: {
     color: COLORS.text,
     fontSize: 18,
     fontWeight: 'bold',
+    marginStart: 12,
   },
   placeholder: {
     color: COLORS.textMuted,
@@ -379,19 +383,22 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 8,
+    flexDirection: 'row',
   },
   manualBtn: {
     alignItems: 'center',
     gap: 4,
-    backgroundColor: 'rgba(14, 165, 233, 0.1)',
+    backgroundColor: 'rgba(197, 160, 89, 0.1)',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: BORDER_RADIUS.md,
+    flexDirection: 'row',
   },
   manualBtnText: {
     color: COLORS.primary,
     fontSize: 12,
     fontWeight: 'bold',
+    marginStart: 4,
   },
   modalOverlay: {
     flex: 1,
@@ -410,6 +417,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 24,
+    flexDirection: 'row',
   },
   modalTitle: {
     color: COLORS.text,
@@ -427,6 +435,7 @@ const styles = StyleSheet.create({
   timeInputsRow: {
     alignItems: 'center',
     gap: 16,
+    flexDirection: 'row',
   },
   inputBox: {
     width: 80,
@@ -459,10 +468,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     marginTop: 24,
+    flexDirection: 'row',
   },
   noteText: {
     color: COLORS.textMuted,
     fontSize: 12,
+    marginStart: 8,
   },
   modalFooter: {
     paddingBottom: 24,

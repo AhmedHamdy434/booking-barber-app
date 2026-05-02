@@ -23,23 +23,17 @@ export const BarberItem = ({ item, isSelected, onSelect }: BarberItemProps) => {
         isSelected && styles.selectedCard
       ]}
     >
-      <View style={[styles.cardContent, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
-        <View style={[
-          styles.avatarWrapper,
-          isRTL ? { marginLeft: 16 } : { marginRight: 16 }
-        ]}>
+      <View style={styles.cardContent}>
+        <View style={styles.avatarWrapper}>
           <User color={COLORS.primary} size={32} />
         </View>
         <View style={styles.flex1}>
-          <Text style={[styles.barberName, { textAlign: isRTL ? 'right' : 'left' }]}>
+          <Text style={styles.barberName}>
             {item.name}
           </Text>
-          <View style={[styles.ratingRow, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+          <View style={styles.ratingRow}>
             <Star color="#eab308" size={14} fill="#eab308" />
-            <Text style={[
-              styles.ratingText,
-              isRTL ? { marginRight: 4 } : { marginLeft: 4 }
-            ]}>
+            <Text style={styles.ratingText}>
               4.9 (120+ {t('booking_flow.items.reviews')})
             </Text>
           </View>
@@ -54,6 +48,7 @@ export const BarberItem = ({ item, isSelected, onSelect }: BarberItemProps) => {
   );
 };
 
+
 const styles = StyleSheet.create({
   card: {
     marginBottom: 16,
@@ -65,6 +60,7 @@ const styles = StyleSheet.create({
   },
   cardContent: {
     alignItems: 'center',
+    flexDirection: 'row',
   },
   avatarWrapper: {
     width: 64,
@@ -74,20 +70,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 2,
-    borderColor: 'rgba(14, 165, 233, 0.2)',
+    borderColor: 'rgba(197, 160, 89, 0.2)',
+    marginEnd: 16,
   },
   flex1: { flex: 1 },
   barberName: {
     color: COLORS.text,
     fontSize: 18,
     fontWeight: 'bold',
+    textAlign: 'auto',
   },
   ratingRow: {
     alignItems: 'center',
     marginTop: 4,
+    flexDirection: 'row',
   },
   ratingText: {
     color: COLORS.muted,
     fontSize: 12,
+    marginStart: 4,
+    textAlign: 'auto',
   },
 });

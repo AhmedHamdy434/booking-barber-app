@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 4,
-    borderColor: 'rgba(14, 165, 233, 0.2)',
+    borderColor: 'rgba(197, 160, 89, 0.2)',
     marginBottom: 16,
   },
   avatarText: {
@@ -57,12 +57,13 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   roleBadge: {
-    backgroundColor: 'rgba(14, 165, 233, 0.1)',
+    backgroundColor: 'rgba(197, 160, 89, 0.1)',
     paddingHorizontal: 16,
     paddingVertical: 4,
     borderRadius: BORDER_RADIUS.full,
     marginTop: 12,
   },
+
   roleText: {
     color: COLORS.primary,
     fontSize: 12,

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, StyleSheet } from 'react-native';
 import { Mail, Lock, User } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../hooks/useAuth';
@@ -84,12 +84,13 @@ export const SignUpScreen = ({ navigation }: any) => {
             style={styles.signUpButton}
           />
 
-          <View style={[styles.footer, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
+          <View style={styles.footer}>
             <Text style={styles.footerText}>{t('auth.signup.footer')} </Text>
             <TouchableOpacity onPress={() => navigation.navigate('Login')}>
               <Text style={styles.signInLink}>{t('auth.signup.link')}</Text>
             </TouchableOpacity>
           </View>
+
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
@@ -122,6 +123,7 @@ const styles = StyleSheet.create({
   footer: {
     justifyContent: 'center',
     marginTop: 32,
+    flexDirection: 'row',
   },
   footerText: {
     color: COLORS.muted,

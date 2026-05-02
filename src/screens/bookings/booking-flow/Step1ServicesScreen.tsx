@@ -8,8 +8,7 @@ import { ServiceItem } from '../../../components/booking-flow/ServiceItem';
 import { StepProgressBar } from '../../../components/booking-flow/StepProgressBar';
 
 export const Step1ServicesScreen = ({ navigation }: any) => {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
+  const { t } = useTranslation();
   
   const { data: services, isLoading } = useServices();
   const { setService, selectedService } = useBookingFlow();
@@ -42,7 +41,7 @@ export const Step1ServicesScreen = ({ navigation }: any) => {
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.listContent}
         ListHeaderComponent={
-          <Text style={[styles.headerText, { textAlign: isRTL ? 'right' : 'left' }]}>
+          <Text style={styles.headerText}>
             {t('booking_flow.steps.services_header')}
           </Text>
         }
@@ -50,6 +49,7 @@ export const Step1ServicesScreen = ({ navigation }: any) => {
     </View>
   );
 };
+
 
 const styles = StyleSheet.create({
   container: {
@@ -62,6 +62,7 @@ const styles = StyleSheet.create({
   headerText: {
     color: COLORS.textMuted,
     marginBottom: 24,
+    textAlign: 'auto',
   },
   centered: {
     flex: 1,

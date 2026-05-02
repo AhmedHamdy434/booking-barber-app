@@ -13,8 +13,7 @@ import { BookingConfirmModal } from '../../../components/booking-flow/BookingCon
 import { StepProgressBar } from '../../../components/booking-flow/StepProgressBar';
 
 export const Step3ScheduleScreen = ({ navigation }: any) => {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
+  const { t } = useTranslation();
 
   const { 
     selectedService, 
@@ -73,7 +72,7 @@ export const Step3ScheduleScreen = ({ navigation }: any) => {
       <StepProgressBar currentStep={2} />
       
       <ScrollView style={styles.flex1} contentContainerStyle={styles.scrollContent}>
-        <Text style={[styles.label, { textAlign: isRTL ? 'right' : 'left' }]}>
+        <Text style={styles.label}>
           {t('booking_flow.steps.select_date')}
         </Text>
         <DatePicker 
@@ -82,7 +81,7 @@ export const Step3ScheduleScreen = ({ navigation }: any) => {
           onDateSelect={setCurrentDate} 
         />
 
-        <Text style={[styles.label, { textAlign: isRTL ? 'right' : 'left' }, { marginTop: 24 }]}>
+        <Text style={[styles.label, { marginTop: 24 }]}>
           {t('booking_flow.steps.select_time')}
         </Text>
         <TimeSelector 
@@ -134,6 +133,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     fontSize: 16,
     marginBottom: 8,
+    textAlign: 'auto',
   },
   subLabel: {
     color: COLORS.textMuted,

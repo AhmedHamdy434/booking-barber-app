@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
     marginBottom: 48,
   },
   logoContainer: {
-    backgroundColor: 'rgba(14, 165, 233, 0.1)',
+    backgroundColor: 'rgba(197, 160, 89, 0.1)',
     padding: 16,
     borderRadius: BORDER_RADIUS.full,
     marginBottom: 16,

@@ -23,24 +23,21 @@ export const ServiceItem = ({ item, isSelected, onSelect }: ServiceItemProps) =>
         isSelected && styles.selectedCard
       ]}
     >
-      <View style={[styles.cardContent, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
-        <View style={[styles.cardLeft, { flexDirection: isRTL ? 'row-reverse' : 'row' }]}>
-          <View style={[
-            styles.iconWrapper,
-            isRTL ? { marginLeft: 16 } : { marginRight: 16 }
-          ]}>
+      <View style={styles.cardContent}>
+        <View style={styles.cardLeft}>
+          <View style={styles.iconWrapper}>
             <Scissors color={COLORS.primary} size={24} />
           </View>
           <View style={styles.flex1}>
             <Text style={[styles.serviceName, { textAlign: isRTL ? 'right' : 'left' }]}>
               {item.name}
             </Text>
-            <Text style={[styles.serviceMeta, { textAlign: isRTL ? 'right' : 'left' }]}>
+            <Text style={styles.serviceMeta}>
               {t('booking_flow.items.description', { duration: item.duration, price: item.price })}
             </Text>
           </View>
         </View>
-        <View style={[styles.cardRight, { alignItems: isRTL ? 'flex-start' : 'flex-end' }]}>
+        <View style={styles.cardRight}>
           <Text style={styles.price}>${item.price}</Text>
           {isRTL ? (
             <ChevronLeft color="#404040" size={20} />
@@ -52,6 +49,7 @@ export const ServiceItem = ({ item, isSelected, onSelect }: ServiceItemProps) =>
     </Card>
   );
 };
+
 
 const styles = StyleSheet.create({
   card: {
@@ -65,27 +63,33 @@ const styles = StyleSheet.create({
   cardContent: {
     justifyContent: 'space-between',
     alignItems: 'center',
+    flexDirection: 'row',
   },
   cardLeft: {
     alignItems: 'center',
     flex: 1,
+    flexDirection: 'row',
   },
   iconWrapper: {
-    backgroundColor: 'rgba(14, 165, 233, 0.1)',
+    backgroundColor: 'rgba(197, 160, 89, 0.1)',
     padding: 12,
     borderRadius: BORDER_RADIUS.md,
+    marginEnd: 16,
   },
   flex1: { flex: 1 },
   serviceName: {
     color: COLORS.text,
     fontSize: 18,
     fontWeight: 'bold',
+    textAlign: 'auto',
   },
   serviceMeta: {
     color: COLORS.muted,
     fontSize: 14,
+    textAlign: 'auto',
   },
   cardRight: {
+    alignItems: 'flex-end',
   },
   price: {
     color: COLORS.primary,

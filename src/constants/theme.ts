@@ -72,5 +72,6 @@ export const BORDER_RADIUS = {
   full: 9999,
 };
 
-// Deprecated: Use useTheme hook instead
-export const COLORS = darkTheme; 
+// DEPRECATED: Use useTheme() hook for dynamic theme colors.
+// Defaulting to lightTheme to avoid black background issues in light mode.
+export const COLORS = lightTheme;
