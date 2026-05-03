@@ -1,13 +1,13 @@
 {
   "expo": {
     "name": "GoldTan",
-    "slug": "gold-tan",
+    "slug": "goldtan",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.svg",
+    "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "splash": {
-      "image": "./assets/icon.svg",
+      "image": "./assets/icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
@@ -16,20 +16,24 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/icon.svg",
+        "foregroundImage": "./assets/icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.ahmed_hamdy_434.bookingapp"
+      "package": "com.ahmed_hamdy_434.goldtan"
     },
     "web": {
-      "favicon": "./assets/icon.svg"
+      "favicon": "./assets/icon.png"
     },
     "extra": {
       "supportsRtl": true,
       "eas": {
-        "projectId": "d6229d36-2ba2-4df2-b111-6f6629a9e17e"
+        "projectId": "b7657a53-b6a4-4f25-8296-c712a8e68977"
       }
     },
-    "plugins": ["expo-font", "expo-localization"]
+    "plugins": [
+      "expo-font",
+      "expo-localization"
+    ],
+    "owner": "ahmed_hamdy_434"
   }
 }
