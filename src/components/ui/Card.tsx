@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, TouchableOpacity, ViewProps, StyleSheet, StyleProp, ViewStyle } from 'react-native';
 import { BlurView } from 'expo-blur';
-import { COLORS, BORDER_RADIUS } from '../../constants/theme';
+import { BORDER_RADIUS } from '../../constants/theme';
+import { useTheme } from '../common/ThemeProvider';
 
 interface CardProps extends ViewProps {
   children: React.ReactNode;
@@ -11,14 +12,17 @@ interface CardProps extends ViewProps {
 }
 
 export const Card = ({ children, onPress, style, glass = false, ...props }: CardProps) => {
+  const { currentTheme: COLORS } = useTheme();
   const Container = onPress ? TouchableOpacity : View;
   const containerProps = onPress ? { activeOpacity: 0.8, onPress } : {};
+
+  const themedStyles = getThemedStyles(COLORS);
 
   const content = (
     <View 
       style={[
-        styles.card,
-        !glass && styles.bgCard,
+        themedStyles.card,
+        !glass && themedStyles.bgCard,
         style
       ]} 
       {...props}
@@ -29,18 +33,18 @@ export const Card = ({ children, onPress, style, glass = false, ...props }: Card
 
   if (glass) {
     return (
-      <Container {...containerProps} style={[styles.container, styles.overflowHidden]}>
-        <BlurView intensity={20} tint="dark" style={styles.p0}>
+      <Container {...containerProps} style={[themedStyles.container, themedStyles.overflowHidden]}>
+        <BlurView intensity={20} tint="dark" style={themedStyles.p0}>
           {content}
         </BlurView>
       </Container>
     );
   }
 
-  return <Container {...containerProps} style={styles.container}>{content}</Container>;
+  return <Container {...containerProps} style={themedStyles.container}>{content}</Container>;
 };
 
-const styles = StyleSheet.create({
+const getThemedStyles = (COLORS: any) => StyleSheet.create({
   container: {
     borderRadius: BORDER_RADIUS.xl,
   },
@@ -52,7 +56,7 @@ const styles = StyleSheet.create({
     padding: 16,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.05)',
+    borderColor: COLORS.border,
   },
   bgCard: {
     backgroundColor: COLORS.card,
@@ -61,4 +65,3 @@ const styles = StyleSheet.create({
     padding: 0,
   },
 });
-

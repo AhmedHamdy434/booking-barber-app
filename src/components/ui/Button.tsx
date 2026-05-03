@@ -10,7 +10,7 @@ import {
   TextStyle,
 } from "react-native";
 import { useTranslation } from "react-i18next";
-import { BORDER_RADIUS, COLORS } from "@/constants/theme";
+import { BORDER_RADIUS } from "@/constants/theme";
 import { useTheme } from "@/components/common/ThemeProvider";
 
 interface ButtonProps {
@@ -35,23 +35,25 @@ export const Button = ({
   icon,
 }: ButtonProps) => {
   const { i18n } = useTranslation();
-  const { currentTheme: COLORS, fonts } = useTheme();
+  const { currentTheme: COLORS } = useTheme();
   const isRTL = i18n.language === "ar";
+
+  const themedStyles = getThemedStyles(COLORS);
 
   const getVariantStyles = (): ViewStyle => {
     switch (variant) {
       case "primary":
-        return styles.btnPrimary;
+        return themedStyles.btnPrimary;
       case "secondary":
-        return styles.btnSecondary;
+        return themedStyles.btnSecondary;
       case "outline":
-        return styles.btnOutline;
+        return themedStyles.btnOutline;
       case "ghost":
-        return styles.btnGhost;
+        return themedStyles.btnGhost;
       case "danger":
-        return styles.btnDanger;
+        return themedStyles.btnDanger;
       default:
-        return styles.btnPrimary;
+        return themedStyles.btnPrimary;
     }
   };
 
@@ -59,20 +61,21 @@ export const Button = ({
     switch (variant) {
       case "outline":
       case "ghost":
-        return styles.textPrimary;
+      case "secondary":
+        return themedStyles.textPrimary;
       default:
-        return styles.textWhite;
+        return themedStyles.textWhite;
     }
   };
 
   const getSizeStyles = (): ViewStyle => {
     switch (size) {
       case "sm":
-        return styles.sizeSm;
+        return themedStyles.sizeSm;
       case "lg":
-        return styles.sizeLg;
+        return themedStyles.sizeLg;
       default:
-        return styles.sizeMd;
+        return themedStyles.sizeMd;
     }
   };
 
@@ -82,11 +85,11 @@ export const Button = ({
       disabled={disabled || loading}
       activeOpacity={0.7}
       style={[
-        styles.button,
+        themedStyles.button,
         { flexDirection: isRTL ? "row-reverse" : "row" },
         getVariantStyles(),
         getSizeStyles(),
-        disabled && styles.disabled,
+        disabled && themedStyles.disabled,
         style,
       ]}
     >
@@ -107,9 +110,9 @@ export const Button = ({
           )}
           <Text
             style={[
-              styles.text,
+              themedStyles.text,
               getTextStyles(),
-              size === "sm" ? styles.textSm : styles.textBase,
+              size === "sm" ? themedStyles.textSm : themedStyles.textBase,
             ]}
           >
             {title}
@@ -120,7 +123,7 @@ export const Button = ({
   );
 };
 
-const styles = StyleSheet.create({
+const getThemedStyles = (COLORS: any) => StyleSheet.create({
   button: {
     borderRadius: BORDER_RADIUS.md,
     alignItems: "center",

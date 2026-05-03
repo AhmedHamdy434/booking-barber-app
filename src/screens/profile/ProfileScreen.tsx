@@ -4,18 +4,21 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../hooks/useAuth';
 import { Button } from '../../components/ui/Button';
 import { LogOut } from 'lucide-react-native';
-import { COLORS } from '../../constants/theme';
 import { ProfileHeader } from '../../components/profile/ProfileHeader';
 import { ProfileStats } from '../../components/profile/ProfileStats';
 import { ProfileMenu } from '../../components/profile/ProfileMenu';
+import { useTheme } from '../../components/common/ThemeProvider';
 
 export const ProfileScreen = () => {
   const { t } = useTranslation();
+  const { currentTheme: COLORS } = useTheme();
   const { profile, user, signOut } = useAuth();
 
+  const themedStyles = getThemedStyles(COLORS);
+
   return (
-    <View style={styles.container}>
-      <ScrollView style={styles.flex1}>
+    <View style={themedStyles.container}>
+      <ScrollView style={themedStyles.flex1}>
         <ProfileHeader 
           fullName={profile?.full_name} 
           email={user?.email} 
@@ -26,21 +29,21 @@ export const ProfileScreen = () => {
 
         <ProfileMenu />
 
-        <View style={styles.actionsContainer}>
+        <View style={themedStyles.actionsContainer}>
           <Button 
             title={t('profile.logout')} 
             variant="secondary" 
             onPress={signOut}
-            icon={<LogOut size={20} color="#737373" />}
+            icon={<LogOut size={20} color={COLORS.muted} />}
           />
-          <Text style={styles.versionText}>{t('profile.version')}</Text>
+          <Text style={themedStyles.versionText}>{t('profile.version')}</Text>
         </View>
       </ScrollView>
     </View>
   );
 };
 
-const styles = StyleSheet.create({
+const getThemedStyles = (COLORS: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,

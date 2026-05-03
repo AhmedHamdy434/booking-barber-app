@@ -3,13 +3,14 @@ import { View, Text, FlatList, RefreshControl, ActivityIndicator, TouchableOpaci
 import { useTranslation } from 'react-i18next';
 import { useBookings, useCancelBooking } from '../../hooks/useBookings';
 import { Plus } from 'lucide-react-native';
-import { COLORS } from '../../constants/theme';
 import { BookingCard } from '../../components/bookings/BookingCard';
 import { BookingTabs } from '../../components/bookings/BookingTabs';
 import { EmptyBookings } from '../../components/bookings/EmptyBookings';
+import { useTheme } from '../../components/common/ThemeProvider';
 
 export const MyBookingsScreen = ({ navigation }: any) => {
   const { t } = useTranslation();
+  const { currentTheme: COLORS } = useTheme();
   
   const [activeTab, setActiveTab] = useState<'upcoming' | 'past'>('upcoming');
   const { upcomingBookings, pastBookings, isLoading, refetch } = useBookings();
@@ -18,6 +19,8 @@ export const MyBookingsScreen = ({ navigation }: any) => {
   const handleCancel = (id: string) => {
     cancelBooking(id);
   };
+
+  const themedStyles = getThemedStyles(COLORS);
 
   const renderBookingItem = ({ item }: { item: any }) => (
     <BookingCard 
@@ -29,13 +32,13 @@ export const MyBookingsScreen = ({ navigation }: any) => {
   );
 
   return (
-    <View style={styles.container}>
-      <View style={styles.screenHeader}>
-        <Text style={styles.screenTitle}>
+    <View style={themedStyles.container}>
+      <View style={themedStyles.screenHeader}>
+        <Text style={themedStyles.screenTitle}>
           {t('bookings.title')}
         </Text>
         <TouchableOpacity 
-          style={styles.addButton}
+          style={themedStyles.addButton}
           onPress={() => navigation.navigate('BookingFlow')}
         >
           <Plus color={COLORS.primary} size={24} />
@@ -45,7 +48,7 @@ export const MyBookingsScreen = ({ navigation }: any) => {
       <BookingTabs activeTab={activeTab} onTabChange={setActiveTab} />
 
       {isLoading ? (
-        <View style={styles.centered}>
+        <View style={themedStyles.centered}>
           <ActivityIndicator color={COLORS.primary} size="large" />
         </View>
       ) : (
@@ -53,7 +56,7 @@ export const MyBookingsScreen = ({ navigation }: any) => {
           data={activeTab === 'upcoming' ? upcomingBookings : pastBookings}
           renderItem={renderBookingItem}
           keyExtractor={(item) => item.id}
-          contentContainerStyle={styles.listContent}
+          contentContainerStyle={themedStyles.listContent}
           refreshControl={
             <RefreshControl refreshing={isLoading} onRefresh={refetch} tintColor={COLORS.primary} />
           }
@@ -64,7 +67,7 @@ export const MyBookingsScreen = ({ navigation }: any) => {
   );
 };
 
-const styles = StyleSheet.create({
+const getThemedStyles = (COLORS: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,

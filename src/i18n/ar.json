@@ -9,8 +9,10 @@
     "profile": "الملف الشخصي",
     "light": "فاتح",
     "dark": "داكن",
-    "system": "تلقائي"
+    "system": "تلقائي",
+    "currency": "ج.م"
   },
+  "currency": "ج.م",
   "home": {
     "welcome_back": "مرحباً بك،",
     "default_user": "زائر",
@@ -113,6 +115,7 @@
     }
   },
   "booking_flow": {
+    "title": "احجز جلستك",
     "steps": {
       "services_header": "اختر خدمة لبدء التغيير",
       "barbers_header": "اختر مصفف الشعر المفضل لديك",
@@ -137,7 +140,7 @@
     "items": {
       "reviews": "تقييم",
       "premium_service": "خدمة ممتازة",
-      "description": "المدة: {{duration}} دقيقة • {{price}}"
+      "description": "المدة: {{duration}} دقيقة • {{price}} ج.م"
     },
     "summary": {
       "title": "ملخص الحجز",

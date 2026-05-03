@@ -1,41 +1,45 @@
-import React from 'react';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { Step1ServicesScreen } from './Step1ServicesScreen';
-import { Step2BarbersScreen } from './Step2BarbersScreen';
-import { Step3ScheduleScreen } from './Step3ScheduleScreen';
-import { BookingProvider } from '../../../features/bookings/BookingContext';
-import { COLORS } from '../../../constants/theme';
+import React from "react";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { useTranslation } from "react-i18next";
+import { UnifiedBookingScreen } from "./UnifiedBookingScreen";
+import { StatusBar } from "expo-status-bar";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { BookingProvider } from "../../../features/bookings/BookingContext";
+import { useTheme } from "../../../components/common/ThemeProvider";
 
 const Stack = createNativeStackNavigator();
 
 export const BookingFlowNavigator = () => {
+  const { currentTheme: COLORS } = useTheme();
+  const { t } = useTranslation();
+
   return (
     <BookingProvider>
-      <Stack.Navigator
-        screenOptions={{
-          headerStyle: { backgroundColor: '#0a0a0a' },
-          headerTintColor: COLORS.text,
-          headerTitleStyle: { fontWeight: 'bold' },
-          headerShadowVisible: false,
-          animation: 'slide_from_right',
-        }}
+      <SafeAreaView
+        style={{ flex: 1, backgroundColor: COLORS.background }}
+        edges={["top"]}
       >
-        <Stack.Screen 
-          name="SelectService" 
-          component={Step1ServicesScreen} 
-          options={{ title: 'Select Service' }}
-        />
-        <Stack.Screen 
-          name="SelectBarber" 
-          component={Step2BarbersScreen} 
-          options={{ title: 'Choose Barber' }}
-        />
-        <Stack.Screen 
-          name="SelectSchedule" 
-          component={Step3ScheduleScreen} 
-          options={{ title: 'Pick Time' }}
-        />
-      </Stack.Navigator>
+        <StatusBar style={COLORS.text === "#1a1a1a" ? "dark" : "light"} />
+        <Stack.Navigator
+          screenOptions={{
+            headerStyle: { backgroundColor: COLORS.background },
+            headerTintColor: COLORS.text,
+            headerTitleStyle: { 
+              fontWeight: "bold",
+              fontFamily: "Cairo_700Bold",
+            },
+            headerTitleAlign: "center",
+            headerShadowVisible: false,
+            animation: "slide_from_right",
+          }}
+        >
+          <Stack.Screen
+            name="UnifiedBooking"
+            component={UnifiedBookingScreen}
+            options={{ title: t("booking_flow.title") || t("booking_flow.steps.progress.step_1") }}
+          />
+        </Stack.Navigator>
+      </SafeAreaView>
     </BookingProvider>
   );
 };

@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Scissors } from 'lucide-react-native';
-import { COLORS, BORDER_RADIUS } from '../../constants/theme';
+import { BORDER_RADIUS } from '../../constants/theme';
+import { useTheme } from '../common/ThemeProvider';
 
 interface AuthHeaderProps {
   title: string;
@@ -9,18 +10,22 @@ interface AuthHeaderProps {
 }
 
 export const AuthHeader = ({ title, subtitle }: AuthHeaderProps) => {
+  const { currentTheme: COLORS } = useTheme();
+
+  const themedStyles = getThemedStyles(COLORS);
+
   return (
-    <View style={styles.header}>
-      <View style={styles.logoContainer}>
+    <View style={themedStyles.header}>
+      <View style={themedStyles.logoContainer}>
         <Scissors color={COLORS.primary} size={48} />
       </View>
-      <Text style={styles.title}>{title}</Text>
-      <Text style={styles.subtitle}>{subtitle}</Text>
+      <Text style={themedStyles.title}>{title}</Text>
+      <Text style={themedStyles.subtitle}>{subtitle}</Text>
     </View>
   );
 };
 
-const styles = StyleSheet.create({
+const getThemedStyles = (COLORS: any) => StyleSheet.create({
   header: {
     alignItems: 'center',
     marginTop: 40,

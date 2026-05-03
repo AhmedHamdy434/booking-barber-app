@@ -3,9 +3,10 @@ import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native
 import { Calendar, Clock } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
-import { COLORS, BORDER_RADIUS } from '../../constants/theme';
+import { BORDER_RADIUS } from '../../constants/theme';
 import { format, parseISO } from 'date-fns';
 import { ar, enUS } from 'date-fns/locale';
+import { useTheme } from '../common/ThemeProvider';
 
 interface UpcomingSessionsProps {
   bookings: any[];
@@ -14,38 +15,41 @@ interface UpcomingSessionsProps {
 
 export const UpcomingSessions = ({ bookings, onSeeAll }: UpcomingSessionsProps) => {
   const { t, i18n } = useTranslation();
+  const { currentTheme: COLORS } = useTheme();
   const dateLocale = i18n.language === 'ar' ? ar : enUS;
 
+  const themedStyles = getThemedStyles(COLORS);
+
   const renderBookingCard = ({ item }: { item: any }) => (
-    <Card style={styles.bookingCard} glass>
-      <View style={styles.cardHeader}>
-        <View style={styles.serviceBadge}>
-          <Text style={styles.serviceText}>{item.services?.name}</Text>
+    <Card style={themedStyles.bookingCard} glass>
+      <View style={themedStyles.cardHeader}>
+        <View style={themedStyles.serviceBadge}>
+          <Text style={themedStyles.serviceText}>{item.services?.name}</Text>
         </View>
-        <Text style={styles.dateSmall}>
+        <Text style={themedStyles.dateSmall}>
           {format(parseISO(item.created_at), 'MMM d', { locale: dateLocale })}
         </Text>
       </View>
       
-      <View style={styles.infoRow}>
-        <Calendar size={14} color="#737373" />
-        <Text style={styles.infoText}>
+      <View style={themedStyles.infoRow}>
+        <Calendar size={14} color={COLORS.muted} />
+        <Text style={themedStyles.infoText}>
           {format(parseISO(item.date), 'EEEE, MMM do', { locale: dateLocale })}
         </Text>
       </View>
       
-      <View style={styles.infoRow}>
-        <Clock size={14} color="#737373" />
-        <Text style={styles.infoText}>
+      <View style={themedStyles.infoRow}>
+        <Clock size={14} color={COLORS.muted} />
+        <Text style={themedStyles.infoText}>
           {item.time.slice(0, 5)}
         </Text>
       </View>
 
-      <View style={styles.cardFooter}>
-        <View style={styles.avatar}>
-          <Text style={styles.avatarText}>{item.barbers?.name[0]}</Text>
+      <View style={themedStyles.cardFooter}>
+        <View style={themedStyles.avatar}>
+          <Text style={themedStyles.avatarText}>{item.barbers?.name[0]}</Text>
         </View>
-        <Text style={styles.barberName}>
+        <Text style={themedStyles.barberName}>
           {item.barbers?.name}
         </Text>
       </View>
@@ -53,14 +57,14 @@ export const UpcomingSessions = ({ bookings, onSeeAll }: UpcomingSessionsProps) 
   );
 
   return (
-    <View style={styles.section}>
-      <View style={styles.sectionHeader}>
-        <Text style={styles.sectionTitle}>
+    <View style={themedStyles.section}>
+      <View style={themedStyles.sectionHeader}>
+        <Text style={themedStyles.sectionTitle}>
           {t('home.upcoming.title')}
         </Text>
         {bookings.length > 0 && (
           <TouchableOpacity onPress={onSeeAll}>
-            <Text style={styles.seeAll}>{t('home.upcoming.see_all')}</Text>
+            <Text style={themedStyles.seeAll}>{t('home.upcoming.see_all')}</Text>
           </TouchableOpacity>
         )}
       </View>
@@ -72,13 +76,13 @@ export const UpcomingSessions = ({ bookings, onSeeAll }: UpcomingSessionsProps) 
           keyExtractor={(item) => item.id}
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.flatListContent}
+          contentContainerStyle={themedStyles.flatListContent}
         />
       ) : (
-        <View style={styles.emptyContainer}>
-          <Card style={styles.emptyCard}>
-            <Calendar size={32} color="#737373" style={styles.mb8} />
-            <Text style={[styles.emptyText, { textAlign: 'center' }]}>
+        <View style={themedStyles.emptyContainer}>
+          <Card style={themedStyles.emptyCard}>
+            <Calendar size={32} color={COLORS.muted} style={themedStyles.mb8} />
+            <Text style={[themedStyles.emptyText, { textAlign: 'center' }]}>
               {t('home.upcoming.no_bookings')}
             </Text>
           </Card>
@@ -89,7 +93,7 @@ export const UpcomingSessions = ({ bookings, onSeeAll }: UpcomingSessionsProps) 
 };
 
 
-const styles = StyleSheet.create({
+const getThemedStyles = (COLORS: any) => StyleSheet.create({
   section: {
     marginBottom: 32,
   },

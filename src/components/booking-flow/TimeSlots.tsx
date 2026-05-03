@@ -2,7 +2,8 @@ import React from 'react';
 import { View, Text, TouchableOpacity, ActivityIndicator, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
-import { COLORS, BORDER_RADIUS } from '../../constants/theme';
+import { BORDER_RADIUS } from '../../constants/theme';
+import { useTheme } from '../common/ThemeProvider';
 
 interface TimeSlotsProps {
   slots: string[];
@@ -14,21 +15,24 @@ interface TimeSlotsProps {
 
 export const TimeSlots = ({ slots, occupiedSlots, selectedTime, onTimeSelect, isLoading }: TimeSlotsProps) => {
   const { t } = useTranslation();
+  const { currentTheme: COLORS } = useTheme();
+
+  const themedStyles = getThemedStyles(COLORS);
 
   if (isLoading) {
-    return <ActivityIndicator color={COLORS.primary} style={styles.loader} />;
+    return <ActivityIndicator color={COLORS.primary} style={themedStyles.loader} />;
   }
 
   if (slots.length === 0) {
     return (
-      <Card style={styles.emptyCard}>
-        <Text style={styles.emptyText}>{t('booking_flow.time_selector.no_slots_day')}</Text>
+      <Card style={themedStyles.emptyCard}>
+        <Text style={themedStyles.emptyText}>{t('booking_flow.time_selector.no_slots_day')}</Text>
       </Card>
     );
   }
 
   return (
-    <View style={styles.slotsGrid}>
+    <View style={themedStyles.slotsGrid}>
       {slots.map((slot, i) => {
         const isOccupied = occupiedSlots.includes(slot);
         const isSelected = selectedTime === slot;
@@ -39,11 +43,11 @@ export const TimeSlots = ({ slots, occupiedSlots, selectedTime, onTimeSelect, is
             disabled={isOccupied}
             onPress={() => onTimeSelect(slot)}
             style={[
-              styles.slotItem,
-              isSelected ? styles.slotSelected : (isOccupied ? styles.slotOccupied : styles.slotDefault)
+              themedStyles.slotItem,
+              isSelected ? themedStyles.slotSelected : (isOccupied ? themedStyles.slotOccupied : themedStyles.slotDefault)
             ]}
           >
-            <Text style={[styles.slotText, isSelected ? styles.textWhite : (isOccupied ? styles.textMuted : styles.textDefault)]}>
+            <Text style={[themedStyles.slotText, isSelected ? themedStyles.textWhite : (isOccupied ? themedStyles.textMuted : themedStyles.textDefault)]}>
               {slot}
             </Text>
           </TouchableOpacity>
@@ -54,7 +58,7 @@ export const TimeSlots = ({ slots, occupiedSlots, selectedTime, onTimeSelect, is
 };
 
 
-const styles = StyleSheet.create({
+const getThemedStyles = (COLORS: any) => StyleSheet.create({
   loader: {
     marginVertical: 32,
   },

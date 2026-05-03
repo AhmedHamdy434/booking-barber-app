@@ -4,8 +4,8 @@ import { Scissors } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
 import { Card } from "../ui/Card";
 import { Button } from "../ui/Button";
-import { COLORS } from "@/constants/theme";
 import { Text } from "@/components/ui/Typography";
+import { useTheme } from "../common/ThemeProvider";
 
 interface HomeBannerProps {
   onPress: () => void;
@@ -13,19 +13,22 @@ interface HomeBannerProps {
 
 export const HomeBanner = ({ onPress }: HomeBannerProps) => {
   const { t } = useTranslation();
+  const { currentTheme: COLORS } = useTheme();
+
+  const themedStyles = getThemedStyles(COLORS);
 
   return (
-    <View style={styles.bannerContainer}>
-      <Card style={styles.bannerCard}>
-        <View style={styles.z10}>
+    <View style={themedStyles.bannerContainer}>
+      <Card style={themedStyles.bannerCard}>
+        <View style={themedStyles.z10}>
           <Text
             variant="bold"
-            style={styles.bannerTitle}
+            style={themedStyles.bannerTitle}
           >
             {t("home.banner.title")}
           </Text>
           <Text
-            style={styles.bannerSubtitle}
+            style={themedStyles.bannerSubtitle}
           >
             {t("home.banner.subtitle")}
           </Text>
@@ -33,11 +36,11 @@ export const HomeBanner = ({ onPress }: HomeBannerProps) => {
             title={t("home.banner.book_now")}
             variant="secondary"
             size="sm"
-            style={styles.bannerBtn}
+            style={themedStyles.bannerBtn}
             onPress={onPress}
           />
         </View>
-        <View style={styles.bannerIcon}>
+        <View style={themedStyles.bannerIcon}>
           <Scissors color="white" size={160} />
         </View>
       </Card>
@@ -46,7 +49,7 @@ export const HomeBanner = ({ onPress }: HomeBannerProps) => {
 };
 
 
-const styles = StyleSheet.create({
+const getThemedStyles = (COLORS: any) => StyleSheet.create({
   bannerContainer: {
     paddingHorizontal: 24,
     marginBottom: 32,

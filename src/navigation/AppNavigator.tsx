@@ -1,15 +1,15 @@
-import React from 'react';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { Home, Calendar, User, Settings } from 'lucide-react-native';
-import { useTranslation } from 'react-i18next';
-import { HomeScreen } from '@/screens/home/HomeScreen';
-import { MyBookingsScreen } from '@/screens/bookings/MyBookingsScreen';
-import { ProfileScreen } from '@/screens/profile/ProfileScreen';
-import { SettingsScreen } from '@/screens/SettingsScreen';
-import { BookingFlowNavigator } from '@/screens/bookings/booking-flow/BookingFlowNavigator';
-import { Platform } from 'react-native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { useTheme } from '@/components/common/ThemeProvider';
+import React from "react";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { Home, Calendar, User, Settings } from "lucide-react-native";
+import { useTranslation } from "react-i18next";
+import { HomeScreen } from "@/screens/home/HomeScreen";
+import { MyBookingsScreen } from "@/screens/bookings/MyBookingsScreen";
+import { ProfileScreen } from "@/screens/profile/ProfileScreen";
+import { SettingsScreen } from "@/screens/SettingsScreen";
+import { BookingFlowNavigator } from "@/screens/bookings/booking-flow/BookingFlowNavigator";
+import { Platform } from "react-native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { useTheme } from "@/components/common/ThemeProvider";
 
 const Tab = createBottomTabNavigator();
 const RootStack = createNativeStackNavigator();
@@ -32,9 +32,9 @@ const TabNavigator = () => {
         tabBarStyle: {
           backgroundColor: currentTheme.surface,
           borderTopColor: currentTheme.border,
-          paddingBottom: Platform.OS === 'ios' ? 24 : 12,
+          paddingBottom: Platform.OS === "ios" ? 24 : 12,
           paddingTop: 12,
-          height: Platform.OS === 'ios' ? 88 : 68,
+          height: Platform.OS === "ios" ? 88 : 68,
         },
         tabBarActiveTintColor: currentTheme.primary,
         tabBarInactiveTintColor: currentTheme.muted,
@@ -44,7 +44,7 @@ const TabNavigator = () => {
         name="Home"
         component={HomeScreen}
         options={{
-          tabBarLabel: t('common.home'),
+          title: t("common.home"),
           tabBarIcon: ({ color, size }) => <Home color={color} size={size} />,
         }}
       />
@@ -52,15 +52,17 @@ const TabNavigator = () => {
         name="Bookings"
         component={MyBookingsScreen}
         options={{
-          tabBarLabel: t('common.bookings'),
-          tabBarIcon: ({ color, size }) => <Calendar color={color} size={size} />,
+          title: t("common.bookings"),
+          tabBarIcon: ({ color, size }) => (
+            <Calendar color={color} size={size} />
+          ),
         }}
       />
       <Tab.Screen
         name="Profile"
         component={ProfileScreen}
         options={{
-          tabBarLabel: t('common.profile'),
+          title: t("common.profile"),
           tabBarIcon: ({ color, size }) => <User color={color} size={size} />,
         }}
       />
@@ -68,8 +70,10 @@ const TabNavigator = () => {
         name="Settings"
         component={SettingsScreen}
         options={{
-          tabBarLabel: t('common.settings'),
-          tabBarIcon: ({ color, size }) => <Settings color={color} size={size} />,
+          title: t("common.settings"),
+          tabBarIcon: ({ color, size }) => (
+            <Settings color={color} size={size} />
+          ),
         }}
       />
     </Tab.Navigator>
@@ -80,10 +84,10 @@ export const AppNavigator = () => {
   return (
     <RootStack.Navigator screenOptions={{ headerShown: false }}>
       <RootStack.Screen name="MainTabs" component={TabNavigator} />
-      <RootStack.Screen 
-        name="BookingFlow" 
-        component={BookingFlowNavigator} 
-        options={{ presentation: 'fullScreenModal' }}
+      <RootStack.Screen
+        name="BookingFlow"
+        component={BookingFlowNavigator}
+        options={{ presentation: "fullScreenModal" }}
       />
     </RootStack.Navigator>
   );

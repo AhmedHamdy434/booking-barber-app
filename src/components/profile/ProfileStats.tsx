@@ -2,31 +2,34 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
-import { COLORS } from '../../constants/theme';
+import { useTheme } from '../common/ThemeProvider';
 
 export const ProfileStats = () => {
   const { t } = useTranslation();
+  const { currentTheme: COLORS } = useTheme();
+
+  const themedStyles = getThemedStyles(COLORS);
 
   return (
-    <View style={styles.statsContainer}>
-      <Card style={[styles.statCard, styles.me8]}>
-        <Text style={styles.statValue}>12</Text>
-        <Text style={styles.statLabel}>{t('profile.stats.visits')}</Text>
+    <View style={themedStyles.statsContainer}>
+      <Card style={[themedStyles.statCard, themedStyles.me8]}>
+        <Text style={themedStyles.statValue}>12</Text>
+        <Text style={themedStyles.statLabel}>{t('profile.stats.visits')}</Text>
       </Card>
-      <Card style={[styles.statCard, styles.mx8]}>
-        <Text style={styles.statValue}>5</Text>
-        <Text style={styles.statLabel}>{t('profile.stats.reviews')}</Text>
+      <Card style={[themedStyles.statCard, themedStyles.mx8]}>
+        <Text style={themedStyles.statValue}>5</Text>
+        <Text style={themedStyles.statLabel}>{t('profile.stats.reviews')}</Text>
       </Card>
-      <Card style={[styles.statCard, styles.ms8]}>
-        <Text style={styles.statValue}>{t('profile.stats.elite')}</Text>
-        <Text style={styles.statLabel}>{t('profile.stats.tier')}</Text>
+      <Card style={[themedStyles.statCard, themedStyles.ms8]}>
+        <Text style={themedStyles.statValue}>{t('profile.stats.elite')}</Text>
+        <Text style={themedStyles.statLabel}>{t('profile.stats.tier')}</Text>
       </Card>
     </View>
   );
 };
 
 
-const styles = StyleSheet.create({
+const getThemedStyles = (COLORS: any) => StyleSheet.create({
   statsContainer: {
     paddingHorizontal: 24,
     marginBottom: 32,

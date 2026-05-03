@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { COLORS, BORDER_RADIUS } from '../../constants/theme';
+import { BORDER_RADIUS } from '../../constants/theme';
+import { useTheme } from '../common/ThemeProvider';
 
 interface ProfileHeaderProps {
   fullName?: string;
@@ -9,23 +10,27 @@ interface ProfileHeaderProps {
 }
 
 export const ProfileHeader = ({ fullName, email, role }: ProfileHeaderProps) => {
+  const { currentTheme: COLORS } = useTheme();
+
+  const themedStyles = getThemedStyles(COLORS);
+
   return (
-    <View style={styles.header}>
-      <View style={styles.avatarContainer}>
-        <Text style={styles.avatarText}>
+    <View style={themedStyles.header}>
+      <View style={themedStyles.avatarContainer}>
+        <Text style={themedStyles.avatarText}>
           {fullName ? fullName[0].toUpperCase() : 'U'}
         </Text>
       </View>
-      <Text style={styles.profileName}>{fullName}</Text>
-      <Text style={styles.emailText}>{email}</Text>
-      <View style={styles.roleBadge}>
-        <Text style={styles.roleText}>{role}</Text>
+      <Text style={themedStyles.profileName}>{fullName}</Text>
+      <Text style={themedStyles.emailText}>{email}</Text>
+      <View style={themedStyles.roleBadge}>
+        <Text style={themedStyles.roleText}>{role}</Text>
       </View>
     </View>
   );
 };
 
-const styles = StyleSheet.create({
+const getThemedStyles = (COLORS: any) => StyleSheet.create({
   header: {
     alignItems: 'center',
     paddingHorizontal: 24,

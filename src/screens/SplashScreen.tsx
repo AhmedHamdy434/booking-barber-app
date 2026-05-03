@@ -1,10 +1,13 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text, ActivityIndicator, StyleSheet, Animated } from 'react-native';
 import { Scissors } from 'lucide-react-native';
-import { COLORS } from '../constants/theme';
+import { useTheme } from '../components/common/ThemeProvider';
 
 export const SplashScreen = () => {
+  const { currentTheme: COLORS } = useTheme();
   const scaleAnim = useRef(new Animated.Value(1)).current;
+
+  const themedStyles = getThemedStyles(COLORS);
 
   useEffect(() => {
     Animated.loop(
@@ -24,19 +27,19 @@ export const SplashScreen = () => {
   }, [scaleAnim]);
 
   return (
-    <View style={styles.container}>
+    <View style={themedStyles.container}>
       <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
         <Scissors color={COLORS.primary} size={80} />
       </Animated.View>
-      <Text style={styles.title}>
-        BARBER<Text style={styles.primaryText}>SHOP</Text>
+      <Text style={themedStyles.title}>
+        BARBER<Text style={themedStyles.primaryText}>SHOP</Text>
       </Text>
-      <ActivityIndicator color={COLORS.primary} style={styles.loader} />
+      <ActivityIndicator color={COLORS.primary} style={themedStyles.loader} />
     </View>
   );
 };
 
-const styles = StyleSheet.create({
+const getThemedStyles = (COLORS: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
@@ -57,4 +60,3 @@ const styles = StyleSheet.create({
     marginTop: 40,
   },
 });
-

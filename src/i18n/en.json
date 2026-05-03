@@ -9,8 +9,10 @@
     "profile": "Profile",
     "light": "Light",
     "dark": "Dark",
-    "system": "System"
+    "system": "System",
+    "currency": "EGP"
   },
+  "currency": "EGP",
   "home": {
     "welcome_back": "Welcome back,",
     "default_user": "Guest",
@@ -113,6 +115,7 @@
     }
   },
   "booking_flow": {
+    "title": "Book Your Session",
     "steps": {
       "services_header": "Choose a service to start your transformation",
       "barbers_header": "Select your preferred stylist",
@@ -137,7 +140,7 @@
     "items": {
       "reviews": "reviews",
       "premium_service": "Premium service",
-      "description": "Duration: {{duration}}min • {{price}}"
+      "description": "Duration: {{duration}}min • {{price}} EGP"
     },
     "summary": {
       "title": "Booking Summary",

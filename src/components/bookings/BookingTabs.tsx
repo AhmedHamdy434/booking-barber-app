@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '../../constants/theme';
+import { useTheme } from '../common/ThemeProvider';
 
 interface BookingTabsProps {
   activeTab: 'upcoming' | 'past';
@@ -10,31 +10,33 @@ interface BookingTabsProps {
 
 export const BookingTabs = ({ activeTab, onTabChange }: BookingTabsProps) => {
   const { t } = useTranslation();
+  const { currentTheme: COLORS } = useTheme();
+
+  const themedStyles = getThemedStyles(COLORS);
 
   return (
-    <View style={styles.tabsContainer}>
+    <View style={themedStyles.tabsContainer}>
       <TouchableOpacity 
         onPress={() => onTabChange('upcoming')}
-        style={[styles.tab, activeTab === 'upcoming' && styles.activeTab]}
+        style={[themedStyles.tab, activeTab === 'upcoming' && themedStyles.activeTab]}
       >
-        <Text style={[styles.tabText, activeTab === 'upcoming' ? styles.activeTabText : styles.inactiveTabText]}>
+        <Text style={[themedStyles.tabText, activeTab === 'upcoming' ? themedStyles.activeTabText : themedStyles.inactiveTabText]}>
           {t('bookings.tabs.upcoming')}
         </Text>
       </TouchableOpacity>
       <TouchableOpacity 
         onPress={() => onTabChange('past')}
-        style={[styles.tab, activeTab === 'past' && styles.activeTab]}
+        style={[themedStyles.tab, activeTab === 'past' && themedStyles.activeTab]}
       >
-        <Text style={[styles.tabText, activeTab === 'past' ? styles.activeTabText : styles.inactiveTabText]}>
+        <Text style={[themedStyles.tabText, activeTab === 'past' ? themedStyles.activeTabText : themedStyles.inactiveTabText]}>
           {t('bookings.tabs.history')}
         </Text>
       </TouchableOpacity>
     </View>
-
   );
 };
 
-const styles = StyleSheet.create({
+const getThemedStyles = (COLORS: any) => StyleSheet.create({
   tabsContainer: {
     paddingHorizontal: 24,
     marginBottom: 24,

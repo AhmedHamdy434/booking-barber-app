@@ -1,8 +1,11 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
 import { Scissors } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS, BORDER_RADIUS } from '../../constants/theme';
+import { BORDER_RADIUS } from '../../constants/theme';
+import { useServices } from '../../hooks/useServices';
+import { Text } from '../ui/Typography';
+import { useTheme } from '../common/ThemeProvider';
 
 interface ServicesSectionProps {
   onServicePress: () => void;
@@ -10,34 +13,44 @@ interface ServicesSectionProps {
 
 export const ServicesSection = ({ onServicePress }: ServicesSectionProps) => {
   const { t } = useTranslation();
+  const { currentTheme: COLORS } = useTheme();
+  const { data: services, isLoading } = useServices();
 
-  const services = [
-    { name: t('home.services.items.haircut'), key: 'haircut' },
-    { name: t('home.services.items.beard_trim'), key: 'beard_trim' },
-    { name: t('home.services.items.shave'), key: 'shave' },
-    { name: t('home.services.items.full_grooming'), key: 'full_grooming' }
-  ];
+  if (isLoading) {
+    return (
+      <View style={styles.loaderContainer}>
+        <ActivityIndicator color={COLORS.primary} size="large" />
+      </View>
+    );
+  }
+
+  const themedStyles = getThemedStyles(COLORS);
 
   return (
-    <View style={styles.servicesSection}>
-      <Text style={styles.sectionTitle}>
+    <View style={themedStyles.servicesSection}>
+      <Text variant="bold" style={themedStyles.sectionTitle}>
         {t('home.services.title')}
       </Text>
-      <View style={styles.servicesGrid}>
-        {services.map((service, i) => (
+      <View style={themedStyles.servicesGrid}>
+        {services?.map((service) => (
           <TouchableOpacity 
-            key={i} 
-            style={styles.serviceItem}
+            key={service.id} 
+            style={themedStyles.serviceItem}
             onPress={onServicePress}
           >
-            <View style={styles.serviceIconContainer}>
+            <View style={themedStyles.serviceIconContainer}>
               <Scissors color={COLORS.primary} size={20} />
             </View>
-            <Text style={styles.serviceItemTitle}>
+            <Text variant="bold" style={themedStyles.serviceItemTitle}>
               {service.name}
             </Text>
-            <Text style={styles.serviceItemSubtitle}>
-              {t('home.services.premium_styling')}
+            {service.description && (
+              <Text numberOfLines={1} style={themedStyles.serviceDescription}>
+                {service.description}
+              </Text>
+            )}
+            <Text style={themedStyles.serviceItemSubtitle}>
+              {service.price} {t("currency")}
             </Text>
           </TouchableOpacity>
         ))}
@@ -46,22 +59,24 @@ export const ServicesSection = ({ onServicePress }: ServicesSectionProps) => {
   );
 };
 
-
-const styles = StyleSheet.create({
+const getThemedStyles = (COLORS: any) => StyleSheet.create({
   servicesSection: {
     paddingHorizontal: 24,
     paddingBottom: 48,
   },
+  loaderContainer: {
+    padding: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   sectionTitle: {
-    color: COLORS.text,
     fontSize: 18,
-    fontWeight: 'bold',
-    textAlign: 'auto',
+    marginBottom: 16,
+    color: COLORS.text,
   },
   servicesGrid: {
     flexWrap: 'wrap',
     justifyContent: 'space-between',
-    marginTop: 16,
     flexDirection: 'row',
   },
   serviceItem: {
@@ -81,17 +96,27 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12,
-    alignSelf: 'flex-start',
   },
   serviceItemTitle: {
-    color: COLORS.text,
-    fontWeight: 'bold',
+    fontSize: 14,
     marginBottom: 4,
-    textAlign: 'auto',
+    color: COLORS.text,
+  },
+  serviceDescription: {
+    color: COLORS.textMuted,
+    fontSize: 11,
+    marginBottom: 4,
   },
   serviceItemSubtitle: {
     color: COLORS.textMuted,
     fontSize: 12,
-    textAlign: 'auto',
+  },
+});
+
+const styles = StyleSheet.create({
+  loaderContainer: {
+    padding: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

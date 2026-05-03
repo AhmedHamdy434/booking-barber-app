@@ -5,7 +5,6 @@ import {
   TouchableOpacity,
   ScrollView,
   KeyboardAvoidingView,
-  Platform,
   StyleSheet,
 } from "react-native";
 import { Mail, Lock } from "lucide-react-native";
@@ -13,12 +12,13 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../../hooks/useAuth";
 import { Button } from "../../components/ui/Button";
 import { Input } from "../../components/ui/Input";
-import { COLORS, BORDER_RADIUS } from "../../constants/theme";
+import { BORDER_RADIUS } from "../../constants/theme";
 import { AuthHeader } from "../../components/auth/AuthHeader";
+import { useTheme } from "../../components/common/ThemeProvider";
 
 export const LoginScreen = ({ navigation }: any) => {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === "ar";
+  const { t } = useTranslation();
+  const { currentTheme: COLORS } = useTheme();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -42,12 +42,13 @@ export const LoginScreen = ({ navigation }: any) => {
     }
   };
 
+  const themedStyles = getThemedStyles(COLORS);
+
   return (
     <KeyboardAvoidingView
-      // behavior={Platform.OS === "ios" ? "padding" : "height"}
-      style={styles.container}
+      style={themedStyles.container}
     >
-      <ScrollView contentContainerStyle={styles.scrollContent}>
+      <ScrollView contentContainerStyle={themedStyles.scrollContent}>
         <AuthHeader
           title={t("auth.login.title")}
           subtitle={t("auth.login.subtitle")}
@@ -60,7 +61,7 @@ export const LoginScreen = ({ navigation }: any) => {
             value={email}
             onChangeText={setEmail}
             keyboardType="email-address"
-            icon={<Mail color="#737373" size={20} />}
+            icon={<Mail color={COLORS.muted} size={20} />}
           />
           <Input
             label={t("auth.fields.password")}
@@ -68,12 +69,12 @@ export const LoginScreen = ({ navigation }: any) => {
             value={password}
             onChangeText={setPassword}
             secureTextEntry
-            icon={<Lock color="#737373" size={20} />}
+            icon={<Lock color={COLORS.muted} size={20} />}
           />
 
           {error ? (
-            <View style={styles.errorContainer}>
-              <Text style={[styles.errorText, { textAlign: "center" }]}>
+            <View style={themedStyles.errorContainer}>
+              <Text style={[themedStyles.errorText, { textAlign: "center" }]}>
                 {error}
               </Text>
             </View>
@@ -83,13 +84,13 @@ export const LoginScreen = ({ navigation }: any) => {
             title={t("auth.login.submit")}
             onPress={handleLogin}
             loading={loading}
-            style={styles.loginButton}
+            style={themedStyles.loginButton}
           />
 
-          <View style={styles.footer}>
-            <Text style={styles.footerText}>{t("auth.login.footer")} </Text>
+          <View style={themedStyles.footer}>
+            <Text style={themedStyles.footerText}>{t("auth.login.footer")} </Text>
             <TouchableOpacity onPress={() => navigation.navigate("SignUp")}>
-              <Text style={styles.signUpLink}>{t("auth.login.link")}</Text>
+              <Text style={themedStyles.signUpLink}>{t("auth.login.link")}</Text>
             </TouchableOpacity>
           </View>
 
@@ -99,7 +100,7 @@ export const LoginScreen = ({ navigation }: any) => {
   );
 };
 
-const styles = StyleSheet.create({
+const getThemedStyles = (COLORS: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,

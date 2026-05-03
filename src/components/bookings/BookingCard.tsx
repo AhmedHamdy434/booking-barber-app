@@ -4,9 +4,10 @@ import { Calendar, Clock, Scissors } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
-import { COLORS, BORDER_RADIUS } from '../../constants/theme';
+import { BORDER_RADIUS } from '../../constants/theme';
 import { format, parseISO } from 'date-fns';
 import { ar, enUS } from 'date-fns/locale';
+import { useTheme } from '../common/ThemeProvider';
 
 interface BookingCardProps {
   item: any;
@@ -17,71 +18,76 @@ interface BookingCardProps {
 
 export const BookingCard = ({ item, isUpcoming, onCancel, isCancelling }: BookingCardProps) => {
   const { t, i18n } = useTranslation();
+  const { currentTheme: COLORS } = useTheme();
   const dateLocale = i18n.language === 'ar' ? ar : enUS;
 
-  const statusStyle = item.status === 'confirmed' ? styles.statusConfirmed : 
-                     item.status === 'pending' ? styles.statusPending :
-                     item.status === 'cancelled' ? styles.statusCancelled : 
-                     item.status === 'completed' ? styles.statusCompleted : styles.statusMuted;
+  const themedStyles = getThemedStyles(COLORS);
+
+  const statusStyle = item.status === 'confirmed' ? themedStyles.statusConfirmed : 
+                     item.status === 'pending' ? themedStyles.statusPending :
+                     item.status === 'cancelled' ? themedStyles.statusCancelled : 
+                     item.status === 'completed' ? themedStyles.statusCompleted : themedStyles.statusMuted;
 
   return (
-    <Card style={styles.card} glass={isUpcoming}>
-      <View style={styles.cardHeader}>
-        <View style={styles.headerLeft}>
-          <View style={styles.iconWrapper}>
+    <Card style={themedStyles.card} glass={isUpcoming}>
+      <View style={themedStyles.cardHeader}>
+        <View style={themedStyles.headerLeft}>
+          <View style={themedStyles.iconWrapper}>
             <Scissors color={COLORS.primary} size={18} />
           </View>
-          <View style={styles.headerText}>
-            <Text style={styles.serviceName}>
+          <View style={themedStyles.headerText}>
+            <Text style={themedStyles.serviceName}>
               {item.services?.name}
             </Text>
-            <Text style={[styles.statusText, statusStyle]}>
+            <Text style={[themedStyles.statusText, statusStyle]}>
               {t(`bookings.card.status.${item.status}`)}
             </Text>
           </View>
         </View>
-        <Text style={styles.price}>${item.services?.price}</Text>
+        <Text style={themedStyles.price}>
+          {item.services?.price} {t("currency")}
+        </Text>
       </View>
 
-      <View style={styles.infoContainer}>
-        <View style={styles.infoItem}>
-          <Calendar size={14} color="#737373" />
-          <Text style={styles.infoText}>
+      <View style={themedStyles.infoContainer}>
+        <View style={themedStyles.infoItem}>
+          <Calendar size={14} color={COLORS.muted} />
+          <Text style={themedStyles.infoText}>
             {format(parseISO(item.date), 'EEE, MMM d', { locale: dateLocale })}
           </Text>
         </View>
-        <View style={styles.infoItem}>
-          <Clock size={14} color="#737373" />
-          <Text style={styles.infoText}>
+        <View style={themedStyles.infoItem}>
+          <Clock size={14} color={COLORS.muted} />
+          <Text style={themedStyles.infoText}>
             {item.time.slice(0, 5)}
           </Text>
         </View>
       </View>
 
-      <View style={styles.barberRow}>
-        <View style={styles.avatar}>
-          <Text style={styles.avatarText}>{item.barbers?.name[0]}</Text>
+      <View style={themedStyles.barberRow}>
+        <View style={themedStyles.avatar}>
+          <Text style={themedStyles.avatarText}>{item.barbers?.name[0]}</Text>
         </View>
-        <Text style={styles.barberLabel}>
+        <Text style={themedStyles.barberLabel}>
           {t('bookings.card.barber')}{' '}
-          <Text style={styles.barberValue}>{item.barbers?.name}</Text>
+          <Text style={themedStyles.barberValue}>{item.barbers?.name}</Text>
         </Text>
       </View>
 
       {isUpcoming && item.status !== 'cancelled' && (
-        <View style={styles.buttonRow}>
+        <View style={themedStyles.buttonRow}>
           <Button 
             title={t('bookings.card.reschedule')} 
             variant="outline" 
             size="sm" 
-            style={styles.flex1}
+            style={themedStyles.flex1}
             onPress={() => {}} 
           />
           <Button 
             title={t('bookings.card.cancel')} 
             variant="secondary" 
             size="sm" 
-            style={styles.flex1}
+            style={themedStyles.flex1}
             onPress={() => onCancel(item.id)}
             loading={isCancelling}
           />
@@ -92,7 +98,7 @@ export const BookingCard = ({ item, isUpcoming, onCancel, isCancelling }: Bookin
 };
 
 
-const styles = StyleSheet.create({
+const getThemedStyles = (COLORS: any) => StyleSheet.create({
   card: {
     marginBottom: 16,
   },
@@ -184,7 +190,7 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255, 255, 255, 0.05)',
+    borderTopColor: COLORS.border,
     flexDirection: 'row',
   },
   flex1: { flex: 1 },

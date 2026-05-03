@@ -5,12 +5,13 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../hooks/useAuth';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
-import { COLORS, BORDER_RADIUS } from '../../constants/theme';
+import { BORDER_RADIUS } from '../../constants/theme';
 import { AuthHeader } from '../../components/auth/AuthHeader';
+import { useTheme } from '../../components/common/ThemeProvider';
 
 export const SignUpScreen = ({ navigation }: any) => {
-  const { t, i18n } = useTranslation();
-  const isRTL = i18n.language === 'ar';
+  const { t } = useTranslation();
+  const { currentTheme: COLORS } = useTheme();
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -35,12 +36,13 @@ export const SignUpScreen = ({ navigation }: any) => {
     }
   };
 
+  const themedStyles = getThemedStyles(COLORS);
+
   return (
     <KeyboardAvoidingView 
-      // behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={styles.container}
+      style={themedStyles.container}
     >
-      <ScrollView contentContainerStyle={styles.scrollContent}>
+      <ScrollView contentContainerStyle={themedStyles.scrollContent}>
         <AuthHeader 
           title={t('auth.signup.title')} 
           subtitle={t('auth.signup.subtitle')} 
@@ -52,7 +54,7 @@ export const SignUpScreen = ({ navigation }: any) => {
             placeholder={t('auth.fields.full_name_placeholder')}
             value={fullName}
             onChangeText={setFullName}
-            icon={<User color="#737373" size={20} />}
+            icon={<User color={COLORS.muted} size={20} />}
           />
           <Input
             label={t('auth.fields.email')}
@@ -60,7 +62,7 @@ export const SignUpScreen = ({ navigation }: any) => {
             value={email}
             onChangeText={setEmail}
             keyboardType="email-address"
-            icon={<Mail color="#737373" size={20} />}
+            icon={<Mail color={COLORS.muted} size={20} />}
           />
           <Input
             label={t('auth.fields.password')}
@@ -68,12 +70,12 @@ export const SignUpScreen = ({ navigation }: any) => {
             value={password}
             onChangeText={setPassword}
             secureTextEntry
-            icon={<Lock color="#737373" size={20} />}
+            icon={<Lock color={COLORS.muted} size={20} />}
           />
 
           {error ? (
-            <View style={styles.errorContainer}>
-              <Text style={[styles.errorText, { textAlign: 'center' }]}>{error}</Text>
+            <View style={themedStyles.errorContainer}>
+              <Text style={[themedStyles.errorText, { textAlign: 'center' }]}>{error}</Text>
             </View>
           ) : null}
 
@@ -81,13 +83,13 @@ export const SignUpScreen = ({ navigation }: any) => {
             title={t('auth.signup.submit')}
             onPress={handleSignUp}
             loading={loading}
-            style={styles.signUpButton}
+            style={themedStyles.signUpButton}
           />
 
-          <View style={styles.footer}>
-            <Text style={styles.footerText}>{t('auth.signup.footer')} </Text>
+          <View style={themedStyles.footer}>
+            <Text style={themedStyles.footerText}>{t('auth.signup.footer')} </Text>
             <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-              <Text style={styles.signInLink}>{t('auth.signup.link')}</Text>
+              <Text style={themedStyles.signInLink}>{t('auth.signup.link')}</Text>
             </TouchableOpacity>
           </View>
 
@@ -97,7 +99,7 @@ export const SignUpScreen = ({ navigation }: any) => {
   );
 };
 
-const styles = StyleSheet.create({
+const getThemedStyles = (COLORS: any) => StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,

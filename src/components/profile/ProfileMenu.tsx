@@ -3,68 +3,72 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { ChevronRight, User, Bell, CreditCard, Shield, Settings } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../ui/Card';
-import { COLORS, BORDER_RADIUS } from '../../constants/theme';
+import { BORDER_RADIUS } from '../../constants/theme';
+import { useTheme } from '../common/ThemeProvider';
 
 export const ProfileMenu = () => {
   const { t, i18n } = useTranslation();
+  const { currentTheme: COLORS } = useTheme();
   const isRTL  = i18n.language === "ar";
 
   const menuItems = [
     { 
-      icon: <User size={20} color="#737373" />, 
+      icon: <User size={20} color={COLORS.muted} />, 
       label: t('profile.menu.edit_profile'), 
       sub: t('profile.menu.edit_profile_sub') 
     },
     { 
-      icon: <Bell size={20} color="#737373" />, 
+      icon: <Bell size={20} color={COLORS.muted} />, 
       label: t('profile.menu.notifications'), 
       sub: t('profile.menu.notifications_sub') 
     },
     { 
-      icon: <CreditCard size={20} color="#737373" />, 
+      icon: <CreditCard size={20} color={COLORS.muted} />, 
       label: t('profile.menu.payments'), 
       sub: t('profile.menu.payments_sub') 
     },
     { 
-      icon: <Shield size={20} color="#737373" />, 
+      icon: <Shield size={20} color={COLORS.muted} />, 
       label: t('profile.menu.privacy'), 
       sub: t('profile.menu.privacy_sub') 
     },
     { 
-      icon: <Settings size={20} color="#737373" />, 
+      icon: <Settings size={20} color={COLORS.muted} />, 
       label: t('profile.menu.app_settings'), 
       sub: t('profile.menu.app_settings_sub') 
     },
   ];
 
+  const themedStyles = getThemedStyles(COLORS);
+
   return (
-    <View style={styles.menuSection}>
-      <Text style={styles.sectionTitle}>
+    <View style={themedStyles.menuSection}>
+      <Text style={themedStyles.sectionTitle}>
         {t('profile.menu.settings_section')}
       </Text>
-      <Card style={styles.menuCard}>
+      <Card style={themedStyles.menuCard}>
         {menuItems.map((item, index) => (
           <TouchableOpacity 
             key={index}
             style={[
-              styles.menuItem,
-              index !== menuItems.length - 1 && styles.borderBottom
+              themedStyles.menuItem,
+              index !== menuItems.length - 1 && themedStyles.borderBottom
             ]}
           >
-            <View style={styles.menuItemLeft}>
-              <View style={styles.menuIconContainer}>
+            <View style={themedStyles.menuItemLeft}>
+              <View style={themedStyles.menuIconContainer}>
                 {item.icon}
               </View>
               <View>
-                <Text style={styles.menuItemLabel}>
+                <Text style={themedStyles.menuItemLabel}>
                   {item.label}
                 </Text>
-                <Text style={styles.menuItemSub}>
+                <Text style={themedStyles.menuItemSub}>
                   {item.sub}
                 </Text>
               </View>
             </View>
-            <ChevronRight size={18} color="#404040" style={{ transform: [{ scaleX: isRTL ? -1 : 1 }] }} />
+            <ChevronRight size={18} color={COLORS.border} style={{ transform: [{ scaleX: isRTL ? -1 : 1 }] }} />
           </TouchableOpacity>
         ))}
       </Card>
@@ -73,7 +77,7 @@ export const ProfileMenu = () => {
 };
 
 
-const styles = StyleSheet.create({
+const getThemedStyles = (COLORS: any) => StyleSheet.create({
   menuSection: {
     paddingHorizontal: 24,
     marginBottom: 32,

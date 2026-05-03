@@ -2,9 +2,9 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { AlertCircle, Calendar } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '../../constants/theme';
 import { Button } from '../ui/Button';
 import { useNavigation } from '@react-navigation/native';
+import { useTheme } from '../common/ThemeProvider';
 
 interface EmptyBookingsProps {
   activeTab: 'upcoming' | 'past';
@@ -12,26 +12,29 @@ interface EmptyBookingsProps {
 
 export const EmptyBookings = ({ activeTab }: EmptyBookingsProps) => {
   const { t } = useTranslation();
+  const { currentTheme: COLORS } = useTheme();
   const navigation = useNavigation<any>();
 
+  const themedStyles = getThemedStyles(COLORS);
+
   return (
-    <View style={styles.emptyContainer}>
-      <AlertCircle size={48} color="#262626" style={styles.mb16} />
-      <Text style={styles.emptyTitle}>
+    <View style={themedStyles.emptyContainer}>
+      <AlertCircle size={48} color={COLORS.border} style={themedStyles.mb16} />
+      <Text style={themedStyles.emptyTitle}>
         {activeTab === 'upcoming' 
           ? t('bookings.empty.upcoming_title') 
           : t('bookings.empty.past_title')}
       </Text>
       {activeTab === 'upcoming' && (
         <>
-          <Text style={styles.emptySubtitle}>
+          <Text style={themedStyles.emptySubtitle}>
             {t('bookings.empty.subtitle')}
           </Text>
           <Button 
             title={t('bookings.empty.book_first')} 
             variant="outline" 
             size="sm"
-            style={styles.mt24}
+            style={themedStyles.mt24}
             onPress={() => navigation.navigate('BookingFlow')}
             icon={<Calendar size={18} color={COLORS.primary} />}
           />
@@ -41,7 +44,7 @@ export const EmptyBookings = ({ activeTab }: EmptyBookingsProps) => {
   );
 };
 
-const styles = StyleSheet.create({
+const getThemedStyles = (COLORS: any) => StyleSheet.create({
   emptyContainer: {
     marginTop: 48,
     alignItems: 'center',
